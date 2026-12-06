@@ -24,7 +24,7 @@ Copy .env.example to .env if you require settings beyond defaults. Keep it priva
 
 | Setting | Description |
 |---|---|
-| CAREERPILOT_DATA_DIR | Writable local data directory |
+| CAREERPILOT_DATA_DIR | Writable local data directory for independently launched backend; the desktop uses installation data/ |
 | CAREERPILOT_TIMEZONE | IANA timezone, default UTC |
 | CAREERPILOT_PORT | Local API port, 8768 for desktop |
 | CAREERPILOT_DRY_RUN | Keep enabled |

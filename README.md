@@ -6,6 +6,8 @@
 
 AI-powered career management and automation platform for Windows 11.
 
+Current product version: 3.10.11.
+
 ![CareerPilot](docs/assets/brand.svg)
 
 ![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-107c10) ![Source available](https://img.shields.io/badge/Source-Available-238b75) ![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-238b75)

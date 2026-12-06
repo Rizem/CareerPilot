@@ -52,6 +52,41 @@ jobs:
           uvx pip-audit -r $env:RUNNER_TEMP/requirements.txt
       - name: Package candidate
         run: ./scripts/package_release.ps1 -BuildDirectory desktop/bin/Release/net10.0-windows -OutputDirectory artifacts
+      - name: Clean extraction and first-run smoke
+        shell: pwsh
+        run: |
+          $archive = Get-ChildItem artifacts/*.zip | Select-Object -First 1
+          $dest = Join-Path $env:RUNNER_TEMP ('careerpilot-clean-' + [guid]::NewGuid().ToString('N'))
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath $dest
+          $package = Join-Path $dest 'CareerPilot'
+          Push-Location $package
+          try {
+            cmd /c Install_CareerPilot.cmd
+            if ($LASTEXITCODE -ne 0) { throw 'Clean dependency setup failed' }
+            $exe = Join-Path $package 'release/desktop/CareerPilot.exe'
+            $self = Start-Process -FilePath $exe -ArgumentList '--self-test' -Wait -PassThru
+            if ($self.ExitCode -ne 0) { throw 'Extracted application self-test failed' }
+            $env:CAREERPILOT_DATA_DIR = Join-Path $package 'data'
+            $env:CAREERPILOT_PORT = '8768'
+            $backend = Join-Path $package 'backend'
+            $python = Join-Path $backend '.venv/Scripts/python.exe'
+            $core = Start-Process -FilePath $python -ArgumentList @('-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8768','--no-access-log') -WorkingDirectory $backend -WindowStyle Hidden -PassThru
+            try {
+              $healthy = $false
+              for ($i = 0; $i -lt 30; $i++) {
+                if ($core.HasExited) { throw 'Clean backend stopped' }
+                try {
+                  $res = Invoke-RestMethod http://127.0.0.1:8768/api/v1/health -TimeoutSec 2
+                  if ($res.status -eq 'ok' -and $res.database -eq 'ok') { $healthy = $true; break }
+                } catch {}
+                Start-Sleep -Seconds 1
+              }
+              if (-not $healthy) { throw 'Loopback health check did not pass' }
+              $dash = Invoke-RestMethod http://127.0.0.1:8768/api/v1/agent/dashboard
+              if ($null -eq $dash.confirmed_facts) { throw 'Agent dashboard did not initialize' }
+              if (-not (Test-Path data/careerpilot.sqlite3)) { throw 'Fresh data store missing' }
+            } finally { if (-not $core.HasExited) { Stop-Process -Id $core.Id } }
+          } finally { Pop-Location }
       - uses: actions/upload-artifact@v4
         with:
           name: CareerPilot-Windows-x64
@@ -59,3 +94,36 @@ jobs:
             artifacts/*.zip
             artifacts/*.sha256
           retention-days: 14
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan complete public candidate history
+        run: |
+          docker pull ghcr.io/gitleaks/gitleaks:v8.24.2
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.2 git --redact --no-banner /repo
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]')
+    needs: [verify, secrets]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: CareerPilot-Windows-x64
+          path: artifacts
+      - name: Publish verified release to current repository visibility
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' desktop/CareerPilot.Desktop.csproj)
+          test -n "$VERSION"
+          cd artifacts
+          sha256sum -c "CareerPilot-$VERSION-Windows-x64.zip.sha256"
+          cd ..
+          gh release create "v$VERSION" "artifacts/CareerPilot-$VERSION-Windows-x64.zip" "artifacts/CareerPilot-$VERSION-Windows-x64.zip.sha256" --target "$GITHUB_SHA" --title "CareerPilot $VERSION" --notes-file docs/release-notes.md
