@@ -1,0 +1,61 @@
+name: Validate and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python dependencies
+        working-directory: backend
+        run: uv sync --locked --python 3.12
+      - name: Backend validation
+        working-directory: backend
+        run: |
+          uv run --locked ruff check app
+          uv run --locked mypy app --no-incremental
+          uv run --locked pytest -q
+      - name: Offline web and site syntax
+        run: |
+          node --check frontend/offline/app.js
+          node --check docs/assets/site.js
+      - name: Optional React workspace
+        working-directory: frontend
+        run: |
+          npm install
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Desktop build and self-test
+        run: |
+          dotnet build desktop/CareerPilot.Desktop.csproj -c Release -p:DebugType=None -p:DebugSymbols=false
+          $exe = Resolve-Path desktop/bin/Release/net10.0-windows/CareerPilot.exe
+          $p = Start-Process -FilePath $exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Desktop self-test failed' }
+      - name: Verify dependencies
+        working-directory: backend
+        run: |
+          uv export --locked --no-dev --format requirements-txt --output-file $env:RUNNER_TEMP/requirements.txt
+          uvx pip-audit -r $env:RUNNER_TEMP/requirements.txt
+      - name: Package candidate
+        run: ./scripts/package_release.ps1 -BuildDirectory desktop/bin/Release/net10.0-windows -OutputDirectory artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CareerPilot-Windows-x64
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
+          retention-days: 14

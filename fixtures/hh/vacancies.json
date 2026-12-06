@@ -1,0 +1,7 @@
+[
+  {"external_id":"demo-001","title":"Руководитель IT-направления","employer":"Демо: Северная логистика","area":"Москва","remote":true,"salary_from_net":220000,"salary_to_net":280000,"description":"Управление внутренними IT-сервисами и командой. Развитие процессов автоматизации."},
+  {"external_id":"demo-002","title":"Руководитель автоматизации CRM","employer":"Демо: Альфа Сервис","area":"Пример города","remote":true,"salary_from_net":null,"salary_to_net":null,"description":"Развитие CRM, интеграций и аналитики. Зарплата не опубликована."},
+  {"external_id":"demo-003","title":"IT Project Manager","employer":"Демо: Example Systems Проект","area":"Санкт-Петербург","remote":true,"salary_from_net":200000,"salary_to_net":240000,"description":"Управление портфелем проектов, коммуникация с заказчиками."},
+  {"external_id":"demo-004","title":"Руководитель внедрения","employer":"Демо: Вектор","area":"Москва","remote":false,"salary_from_net":180000,"salary_to_net":200000,"description":"Координация внедрений и качества сервиса. Офисный режим."},
+  {"external_id":"demo-005","title":"Head of AI Implementations","employer":"Демо: Спектр","area":"Россия","remote":true,"salary_from_net":null,"salary_to_net":null,"description":"Внедрение AI-инструментов в операционные процессы. Доход не указан."}
+]

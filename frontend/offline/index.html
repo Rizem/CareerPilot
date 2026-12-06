@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CareerPilot Agent 3.0 — персональный агент</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/#agent"><span class="logo" aria-hidden="true">C<span>p</span></span><span><strong>CareerPilot Agent</strong><small>3.0 · Пополняемая память</small></span></a>
+      <div class="workspace"><span class="avatar">АИ</span><div><strong>Мой поиск</strong><small>Локальное пространство</small></div><span class="live-dot" title="Локально"></span></div>
+      <p class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+      <nav id="nav" aria-label="Разделы приложения"></nav>
+      <footer class="sidebar-footer"><span class="live-dot"></span><div><strong>Локальная база</strong><small>Данные под вашим контролем</small></div></footer>
+    </aside>
+    <main>
+      <header class="topbar"><div><p class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО / <span id="crumb">ОБЗОР</span></p><h1 id="title">Обзор</h1></div><div class="top-actions"><span class="badge safe"><span class="live-dot"></span> Dry Run</span><button id="pause" type="button">Пауза</button></div></header>
+      <div id="notice" class="notice"><span class="notice-icon">i</span><div><strong>Безопасный режим</strong><p>Внешние записи hh.ru отключены. Демонстрационные вакансии отмечены DEMO.</p></div></div>
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+      <section id="content" aria-live="polite"><div class="panel">Загрузка рабочего пространства…</div></section>
+      <footer class="main-footer">CareerPilot Agent 3.0 · локальный интерфейс · <a href="/docs">API</a></footer>
+    </main>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

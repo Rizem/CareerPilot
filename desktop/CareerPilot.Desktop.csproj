@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CareerPilot</AssemblyName>
+    <RootNamespace>CareerPilot.Desktop</RootNamespace>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <Version>3.10.11</Version>
+    <ApplicationIcon Condition="Exists('CareerPilot.ico')">CareerPilot.ico</ApplicationIcon>
+  </PropertyGroup>
+</Project>
