@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 internal static class HoverMotion
 {

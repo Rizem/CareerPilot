@@ -122,12 +122,12 @@ class ChatGPTConnection:
         if not data.get("host_id"):
             data["host_id"] = "urn:uuid:" + str(uuid.uuid4())
             self._save(data)
-        self.authorization_stage("waiting_callback", "Авторизация начата; ожидается возврат браузера в CareerPilot.")
+        self.authorization_stage("waiting_callback", "Авторизация начата; ожидается возврат браузера в Vocanaut.")
         verifier = secrets.token_urlsafe(64)
         self.pending = {"state": secrets.token_urlsafe(32), "nonce": secrets.token_urlsafe(32), "verifier": verifier, "profile_id": profile_id, "expires": time.time() + 600}
         params = {"client_id": profile_id or "dynamic_agent_client", "ext_agent_host_id": data["host_id"], "response_type": "code", "redirect_uri": self.redirect_uri, "scope": SCOPES, "resource": RESOURCE, "state": self.pending["state"], "nonce": self.pending["nonce"], "code_challenge_method": "S256", "code_challenge": base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")}
         if not profile:
-            params["agent_name_hint"] = "CareerPilot"
+            params["agent_name_hint"] = "Vocanaut"
         elif PLAN_SCOPE not in profile.get("scopes", []):
             params["prompt"] = "consent"
         return ISSUER + "/api/accounts/authorize?" + urlencode(params)

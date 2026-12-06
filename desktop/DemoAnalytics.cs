@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 // A presentation scenario only. Never stored in SQLite, sent to the API or used for real advice.
 internal static class DemoAnalytics

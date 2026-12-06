@@ -8,7 +8,7 @@ function renderLanguage(){
   for(const item of translations) item.el.textContent=item[lang];
   toggle.textContent=lang==='ru'?'EN':'RU';
   toggle.setAttribute('aria-label',lang==='ru'?'Switch to English':'Переключить на русский');
-  document.title=lang==='ru'?'CareerPilot — интеллектуальная платформа управления карьерой':'CareerPilot — intelligent career management platform';
+  document.title=lang==='ru'?'Vocanaut — интеллектуальная платформа управления карьерой':'Vocanaut — intelligent career management platform';
 }
 toggle.addEventListener('click',()=>{lang=lang==='ru'?'en':'ru';renderLanguage();const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);});
 renderLanguage();

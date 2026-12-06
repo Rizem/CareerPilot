@@ -7,7 +7,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow
 {

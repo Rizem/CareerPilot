@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 internal sealed record BiPoint(string Label,int Submitted,int Invited);
 internal sealed record BiSlice(string Label,int Value,string Color);

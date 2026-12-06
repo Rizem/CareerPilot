@@ -68,7 +68,7 @@ def create_app(settings: Settings | None = None, *, serve_ui: bool = True) -> Fa
                 scheduler.shutdown(wait=True)
             engine.dispose()
 
-    app = FastAPI(title="CareerPilot Agent", version="3.0.0", lifespan=lifespan)
+    app = FastAPI(title="Vocanaut Agent", version="3.0.0", lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.middleware("http")
@@ -77,7 +77,7 @@ def create_app(settings: Settings | None = None, *, serve_ui: bool = True) -> Fa
         if origin and origin not in config.origins:
             return JSONResponse({"detail": "Origin not allowed"}, status_code=403)
         if request.method not in {"GET", "HEAD", "OPTIONS"}:
-            if request.headers.get("x-careerpilot-client") != "local":
+            if request.headers.get("x-vocanaut-client") != "local":
                 return JSONResponse({"detail": "Local client header required"}, status_code=403)
         return await call_next(request)
 

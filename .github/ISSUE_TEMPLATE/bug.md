@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem with CareerPilot
+about: Report a reproducible problem with Vocanaut
 ---
 ## Version and environment
 ## Expected behavior

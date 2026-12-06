@@ -14,18 +14,18 @@ class ReleaseTests(unittest.TestCase):
         (self.root / "desktop").mkdir()
         (self.root / "desktop/Main.cs").write_text("initial", encoding="utf-8")
         (self.root / "data").mkdir()
-        (self.root / "data/careerpilot.sqlite3").write_bytes(b"private state")
+        (self.root / "data/vocanaut.sqlite3").write_bytes(b"private state")
         (self.root / "release").mkdir()
 
     def exe(self, version, content):
-        path = self.root / "release" / version / "CareerPilot.exe"
+        path = self.root / "release" / version / "Vocanaut.exe"
         path.parent.mkdir()
         path.write_bytes(content)
         return path
 
     def test_fingerprint_tracks_source_not_data(self):
         first = release.fingerprint(self.root)
-        (self.root / "data/careerpilot.sqlite3").write_bytes(b"changed user state")
+        (self.root / "data/vocanaut.sqlite3").write_bytes(b"changed user state")
         self.assertEqual(first, release.fingerprint(self.root))
         (self.root / "desktop/Main.cs").write_text("new source")
         self.assertNotEqual(first, release.fingerprint(self.root))
@@ -38,11 +38,11 @@ class ReleaseTests(unittest.TestCase):
         state = release.read_state(self.root)
         self.assertEqual(release.validated_exe(self.root, state["active"]), b)
         self.assertEqual(release.validated_exe(self.root, state["previous"]), a)
-        self.assertEqual((self.root / "release/CareerPilot.exe").read_bytes(), b"release B")
+        self.assertEqual((self.root / "release/Vocanaut.exe").read_bytes(), b"release B")
         with mock.patch.object(release, "check_exe"):
             self.assertEqual(release.rollback(self.root), a)
         self.assertTrue(release.read_state(self.root)["pinned"])
-        self.assertEqual((self.root / "release/CareerPilot.exe").read_bytes(), b"release A")
+        self.assertEqual((self.root / "release/Vocanaut.exe").read_bytes(), b"release A")
 
     def test_bad_hash_and_outside_path_rejected(self):
         exe = self.exe("3.7.4", b"valid content")
@@ -50,7 +50,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(release.validated_exe(self.root, entry), exe)
         exe.write_bytes(b"changed")
         self.assertIsNone(release.validated_exe(self.root, entry))
-        self.assertIsNone(release.validated_exe(self.root, {"path": "release/../outside/CareerPilot.exe", "sha256": entry["sha256"]}))
+        self.assertIsNone(release.validated_exe(self.root, {"path": "release/../outside/Vocanaut.exe", "sha256": entry["sha256"]}))
 
     def test_failed_publish_keeps_current(self):
         exe = self.exe("3.7.3", b"working release")
@@ -62,7 +62,7 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises((RuntimeError, release.subprocess.CalledProcessError)):
                 release.publish(self.root)
         self.assertEqual(release.read_state(self.root), previous_state)
-        self.assertEqual((self.root / "release/CareerPilot.exe").read_bytes(), b"working release")
+        self.assertEqual((self.root / "release/Vocanaut.exe").read_bytes(), b"working release")
 
 
 if __name__ == "__main__":

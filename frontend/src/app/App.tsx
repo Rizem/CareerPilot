@@ -41,7 +41,7 @@ export function App() {
   return (
     <Tabs.Root className="layout" value={tab} onValueChange={setTab} orientation="vertical">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">CP</span><div><strong>CareerPilot</strong><small>Личный карьерный помощник</small></div></div>
+        <div className="brand"><span className="brand-mark">CP</span><div><strong>Vocanaut</strong><small>Личный карьерный помощник</small></div></div>
         <div className="nav-heading">РАБОЧЕЕ ПРОСТРАНСТВО</div>
         <Tabs.List aria-label="Разделы приложения" className="nav">
           <Tabs.Trigger value="overview">Обзор</Tabs.Trigger>
@@ -58,10 +58,10 @@ export function App() {
         <div className="sidebar-foot"><span className="dot" /> Локальное хранилище<br/><small>v0.2 · Dry Run</small></div>
       </aside>
       <main className="main">
-        <header className="topbar"><div><span className="eyebrow">CAREERPILOT / ЛОКАЛЬНЫЙ РЕЖИМ</span><h1>{({overview:'Обзор',search:'Поиск',vacancies:'Вакансии',resumes:'Резюме',applications:'Отклики',analytics:'Аналитика',inbox:'Переписка',operations:'Автономность',capabilities:'Интеграции',audit:'Журнал'} as Record<string,string>)[tab]}</h1></div><div className="top-actions"><span className="pill">Dry Run</span><button disabled={!data || busy} onClick={() => mutate.mutate({path: data?.paused ? '/settings/resume' : '/settings/pause'})}>{data?.paused ? 'Продолжить' : 'Пауза'}</button></div></header>
+        <header className="topbar"><div><span className="eyebrow">VOCANAUT / ЛОКАЛЬНЫЙ РЕЖИМ</span><h1>{({overview:'Обзор',search:'Поиск',vacancies:'Вакансии',resumes:'Резюме',applications:'Отклики',analytics:'Аналитика',inbox:'Переписка',operations:'Автономность',capabilities:'Интеграции',audit:'Журнал'} as Record<string,string>)[tab]}</h1></div><div className="top-actions"><span className="pill">Dry Run</span><button disabled={!data || busy} onClick={() => mutate.mutate({path: data?.paused ? '/settings/resume' : '/settings/pause'})}>{data?.paused ? 'Продолжить' : 'Пауза'}</button></div></header>
         <div className="notice"><strong>Демонстрационные данные.</strong> Метка DEMO означает вымышленные вакансии; HH API — полученные через подтверждённый read доступ. Внешние записи отключены.</div>
         {mutate.isError && <p role="alert" className="notice error">{mutate.error.message}</p>}
-        {status.isError && <p role="alert" className="notice error">Локальный сервер недоступен. Проверьте запуск CareerPilot.</p>}
+        {status.isError && <p role="alert" className="notice error">Локальный сервер недоступен. Проверьте запуск Vocanaut.</p>}
         {data?.paused && <p role="status" className="notice">Глобальная пауза включена.</p>}
         <Tabs.Content value="overview">
           <div className="intro"><h2>Ваш карьерный поиск</h2><p>Локальная база, контроль действий и прозрачные результаты. Начните с каталога.</p></div>

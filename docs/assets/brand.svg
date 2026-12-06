@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title">
-  <title id="title">CareerPilot — Your career. Intelligent by design.</title>
+  <title id="title">Vocanaut — Your career. Intelligent by design.</title>
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#132c29"/><stop offset="1" stop-color="#081412"/></linearGradient><linearGradient id="a" x2="1" y2="1"><stop stop-color="#62e4f4"/><stop offset="1" stop-color="#7556d8"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#7052ec"/><stop offset="1" stop-color="#ffbe65"/></linearGradient></defs>
   <rect width="1000" height="260" rx="24" fill="url(#bg)"/>
   <g transform="translate(54 47) scale(.65)">
@@ -7,7 +7,7 @@
     <path d="M137 97H202C217 97 224 108 219 126C210 164 185 207 147 211H101C94 211 91 205 95 198L137 117Z" fill="url(#b)"/>
     <path d="M116 51H162C170 51 174 56 170 63L119 161H54C41 161 35 154 39 139C48 102 75 51 116 51Z" fill="url(#a)"/>
   </g>
-  <text x="250" y="98" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="58" fill="#ecf8f3">CareerPilot</text>
+  <text x="250" y="98" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="58" fill="#ecf8f3">Vocanaut</text>
   <text x="254" y="149" font-family="Segoe UI,Arial,sans-serif" font-size="29" fill="#9be7ce">Your career. Intelligent by design.</text>
   <text x="254" y="193" font-family="Segoe UI,Arial,sans-serif" font-size="20" letter-spacing="2" fill="#a3bcb6">AI AGENTS · KNOWLEDGE · AUTOMATION · ANALYTICS</text>
 </svg>

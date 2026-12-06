@@ -31,9 +31,9 @@ function Base([string]$number,[string]$tag,[string]$title,[string]$sub){
   $g.TextRenderingHint=[Drawing.Text.TextRenderingHint]::AntiAliasGridFit
   $brush=[Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.Rectangle]::new(0,0,1600,900),[Drawing.ColorTranslator]::FromHtml('#16362E'),[Drawing.ColorTranslator]::FromHtml('#081410'),34)
   $g.FillRectangle($brush,0,0,1600,900);$brush.Dispose()
-  $icon=[Drawing.Icon]::new((Join-Path $root 'desktop/CareerPilot.ico'),64,64)
+  $icon=[Drawing.Icon]::new((Join-Path $root 'desktop/Vocanaut.ico'),64,64)
   $ib=$icon.ToBitmap();$g.DrawImage($ib,68,46,56,56);$ib.Dispose();$icon.Dispose()
-  Text $g 'CareerPilot' 32 140 54 360 45 $fg $true
+  Text $g 'Vocanaut' 32 140 54 360 45 $fg $true
   Text $g $tag 20 64 132 1400 30 $accent $true
   Text $g $title 55 62 174 1470 86 $fg $true
   Text $g $sub 26 64 254 1460 82 $muted
@@ -94,7 +94,7 @@ Tile $c.g 64 350 470 390 'Воронка' 'Отклики, просмотры, �
 Tile $c.g 565 350 470 390 'Результаты' 'Предложения и отказы, история по версиям резюме.'
 Tile $c.g 1066 350 470 390 'Зарплата' 'Доступные сведения, диапазоны и объяснимые сигналы.'
 Save $c '07-analytics.png'
-$c=Base '08 / 08' 'TECHNOLOGY STACK' 'Инженерный стек CareerPilot' 'Нативный desktop · AI · локальная память · интеграции'
+$c=Base '08 / 08' 'TECHNOLOGY STACK' 'Инженерный стек Vocanaut' 'Нативный desktop · AI · локальная память · интеграции'
 Tile $c.g 64 350 470 390 'Desktop & Web' 'C# · WPF · .NET 10\nJavaScript · HTML · CSS\nReact · TypeScript'
 Tile $c.g 565 350 470 390 'Backend & Data' 'Python 3.12 · FastAPI\nSQLAlchemy · Alembic\nSQLite · DPAPI'
 Tile $c.g 1066 350 470 390 'AI & Quality' 'LLM · RAG · MCP\nPytest · Ruff · mypy\nGitHub Actions'
@@ -105,9 +105,9 @@ $sg=[Drawing.Graphics]::FromImage($social);$sg.SmoothingMode=[Drawing.Drawing2D.
 $sg.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 $bg=[Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.Rectangle]::new(0,0,1280,640),[Drawing.ColorTranslator]::FromHtml('#16362E'),[Drawing.ColorTranslator]::FromHtml('#081410'),30)
 $sg.FillRectangle($bg,0,0,1280,640);$bg.Dispose()
-$icon=[Drawing.Icon]::new((Join-Path $root 'desktop/CareerPilot.ico'),64,64);$ib=$icon.ToBitmap()
+$icon=[Drawing.Icon]::new((Join-Path $root 'desktop/Vocanaut.ico'),64,64);$ib=$icon.ToBitmap()
 $sg.DrawImage($ib,48,45,64,64);$ib.Dispose();$icon.Dispose()
-Text $sg 'CareerPilot' 36 128 54 450 62 $fg $true
+Text $sg 'Vocanaut' 36 128 54 450 62 $fg $true
 Text $sg 'AI-POWERED CAREER MANAGEMENT' 18 48 145 660 32 $accent $true
 Text $sg 'Your career.' 55 44 202 620 78 $fg $true
 Text $sg 'Intelligent by design.' 52 44 278 1180 76 $accent $true

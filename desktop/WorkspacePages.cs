@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow
 {
@@ -169,7 +169,7 @@ public partial class MainWindow
         Field(work,"Задача для Work",task);work.Children.Add(onlyOwn);
         work.Children.Add(Action("Сформировать пакет",async()=>{if(onlyOwn.IsChecked!=true)throw new InvalidOperationException("Подтверди собственные материалы.");var p=await api.Post("agent/work/prepare",new{query=task.Text,own_material=true});packet.Text=Json(p);},true));
         Field(work,"Пакет для передачи в чат",packet);
-        work.Children.Add(Actions(Action("Копировать пакет",()=>{Copy(packet.Text);return Task.CompletedTask;}),Action("Сохранить задачу для Work",async()=>{if(onlyOwn.IsChecked!=true||string.IsNullOrWhiteSpace(packet.Text))throw new InvalidOperationException("Сформируйте разрешённый пакет.");var file=Path.Combine(api.Root,"data","work-request.json");await File.WriteAllTextAsync(file,packet.Text);ShowDialog("Задача сохранена","В этом чате напиши: «Обработай задачу CareerPilot из work-request.json». Ответ появится в work-response-review.json после работы агента.");},true)));
+        work.Children.Add(Actions(Action("Копировать пакет",()=>{Copy(packet.Text);return Task.CompletedTask;}),Action("Сохранить задачу для Work",async()=>{if(onlyOwn.IsChecked!=true||string.IsNullOrWhiteSpace(packet.Text))throw new InvalidOperationException("Сформируйте разрешённый пакет.");var file=Path.Combine(api.Root,"data","work-request.json");await File.WriteAllTextAsync(file,packet.Text);ShowDialog("Задача сохранена","В этом чате напиши: «Обработай задачу Vocanaut из work-request.json». Ответ появится в work-response-review.json после работы агента.");},true)));
         var response=Input("",true);response.MaxHeight=220;Field(work,"JSON-ответ агента",response);
         var pending=Path.Combine(api.Root,"data","work-response-review.json");
         if(File.Exists(pending)&&new FileInfo(pending).Length<200000)response.Text=await File.ReadAllTextAsync(pending);

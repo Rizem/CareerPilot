@@ -8,7 +8,7 @@ using Ellipse = System.Windows.Shapes.Ellipse;
 using System.Windows.Automation;
 using Microsoft.Win32;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow
 {
@@ -100,7 +100,7 @@ public partial class MainWindow
         async Task Export(string format)
         {
             if(analyticsDemo||analyticsLoading||analyticsRealReport==null||analyticsLoadedPeriod!=analyticsPeriod||api==null)return;
-            var picker=new SaveFileDialog{FileName=$"careerpilot-analytics.{format}",AddExtension=true,OverwritePrompt=true};
+            var picker=new SaveFileDialog{FileName=$"vocanaut-analytics.{format}",AddExtension=true,OverwritePrompt=true};
             if(picker.ShowDialog(this)!=true)return;
             try{await File.WriteAllBytesAsync(picker.FileName,await api.Download($"analytics/export?days={analyticsLoadedPeriod}&provider=hh&fmt={format}"));}
             catch(Exception ex){MessageBox.Show(this,ex.Message,"Экспорт");}

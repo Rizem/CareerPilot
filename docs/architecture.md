@@ -1,12 +1,12 @@
 # System architecture
 
-CareerPilot is a local-first, single-user application. The system boundary is the Windows installation; the model provider and career platform are external, user-authorized systems.
+Vocanaut is a local-first, single-user application. The system boundary is the Windows installation; the model provider and career platform are external, user-authorized systems.
 
 ## System context
 
 ```mermaid
 flowchart TB
-  U["Job seeker"] --> CP["CareerPilot"]
+  U["Job seeker"] --> CP["Vocanaut"]
   CP --> L["Local LLM"]
   CP -->|"Consent-gated requests"| C["Cloud LLM"]
   U -->|"Review and external actions"| HH["Career platform"]

@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 set "CP_PYTHON=%~dp0backend\.venv\Scripts\python.exe"
 if not exist "%CP_PYTHON%" (
-  echo CareerPilot Python runtime is missing.
+  echo Vocanaut Python runtime is missing.
   exit /b 1
 )
 if "%~1"=="" (

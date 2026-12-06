@@ -1,25 +1,25 @@
-# CareerPilot
+# Vocanaut
 
-[Русский](README.ru.md) · [Product website](https://rizem.github.io/CareerPilot/) · [Releases](https://github.com/Rizem/CareerPilot/releases) · [Documentation](docs/architecture.md)
+[Русский](README.ru.md) · [Product website](https://rizem.github.io/Vocanaut/) · [Releases](https://github.com/Rizem/Vocanaut/releases) · [Documentation](docs/architecture.md)
 
 **Your career. Intelligent by design.**
 
 AI-powered career management and automation platform for Windows 11.
 
-Current product version: 3.10.11.
+Current product version: 3.10.12.
 
-![CareerPilot](docs/assets/brand.svg)
+![Vocanaut](docs/assets/brand.svg)
 
 ![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-107c10) ![Source available](https://img.shields.io/badge/Source-Available-238b75) ![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-238b75)
 
-CareerPilot brings intelligent agents, personal knowledge management, language models, focused work queues and career analytics together in a local desktop application. It gives a job seeker a structured way to make decisions, prepare tailored applications and track outcomes.
+Vocanaut brings intelligent agents, personal knowledge management, language models, focused work queues and career analytics together in a local desktop application. It gives a job seeker a structured way to make decisions, prepare tailored applications and track outcomes.
 
 ![Native Windows workspace preview](docs/assets/desktop.png)
 *Actual desktop interface rendered with example content.*
 
 ## Product vision
 
-Career management is a continuous process, not a single vacancy search. CareerPilot connects goals, evidence about professional experience, job opportunities and preparation in one workspace. The user remains in control of facts, external interactions and final decisions.
+Career management is a continuous process, not a single vacancy search. Vocanaut connects goals, evidence about professional experience, job opportunities and preparation in one workspace. The user remains in control of facts, external interactions and final decisions.
 
 ## Capabilities
 
@@ -43,7 +43,7 @@ Career management is a continuous process, not a single vacancy search. CareerPi
 
 ## AI & knowledge
 
-CareerPilot uses structured language model output, lexical retrieval over confirmed career facts, validation of cited fact IDs and a separate queue of questions. It does not claim vector search. Local and OpenAI-compatible providers are supported; provider setup and availability are user responsibilities.
+Vocanaut uses structured language model output, lexical retrieval over confirmed career facts, validation of cited fact IDs and a separate queue of questions. It does not claim vector search. Local and OpenAI-compatible providers are supported; provider setup and availability are user responsibilities.
 
 ## Architecture
 
@@ -64,11 +64,11 @@ See [system architecture](docs/architecture.md), [decisions](docs/adr/README.md)
 
 Windows 11 x64, .NET 10 Desktop Runtime and Python 3.12 via uv are required. Use a clean extraction folder, not the temporary download location. See the [installation and configuration guide](docs/installation.md) for the current release procedure and requirements.
 
-For development, install uv and the .NET 10 SDK. Run `uv sync --locked --python 3.12` inside backend, then `Build_Desktop.cmd`. Use `Start_CareerPilot_Agent.cmd` to start the application. A browser workspace can be opened with `Start_CareerPilot_Web.cmd`.
+For development, install uv and the .NET 10 SDK. Run `uv sync --locked --python 3.12` inside backend, then `Build_Desktop.cmd`. Use `Start_Vocanaut_Agent.cmd` to start the application. A browser workspace can be opened with `Start_Vocanaut_Web.cmd`.
 
 ## Security & privacy
 
-Data is kept in local SQLite and credentials use Windows DPAPI. The service is designed for loopback access. Only permitted user-supplied information can be passed to cloud models after consent; review provider terms before enabling. CareerPilot does not bypass platform restrictions, scrape private sessions or send applications on the user's behalf. See [privacy](PRIVACY.md) and [security](SECURITY.md).
+Data is kept in local SQLite and credentials use Windows DPAPI. The service is designed for loopback access. Only permitted user-supplied information can be passed to cloud models after consent; review provider terms before enabling. Vocanaut does not bypass platform restrictions, scrape private sessions or send applications on the user's behalf. See [privacy](PRIVACY.md) and [security](SECURITY.md).
 
 ## Documentation
 

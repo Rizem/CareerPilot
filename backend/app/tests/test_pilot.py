@@ -188,7 +188,7 @@ def test_pilot_plan_recommends_only_current_versions_and_prepares_once(tmp_path:
 
 
 def test_one_click_batch_reuses_ready_and_skips_blocked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv('CAREERPILOT_EXCLUDE_1C_SPECIALIZATION', 'true')
+    monkeypatch.setenv('VOCANAUT_EXCLUDE_1C_SPECIALIZATION', 'true')
     engine = make_engine(tmp_path / 'batch.sqlite3')
     try:
         migrate(engine)
@@ -350,8 +350,8 @@ def test_reviewed_rag_batch_atomic_and_idempotent(tmp_path: Path) -> None:
 
 
 def test_style_and_specialization_filters(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv('CAREERPILOT_EXCLUDE_1C_SPECIALIZATION', 'true')
-    monkeypatch.setenv('CAREERPILOT_EXCLUDED_EMPLOYERS', 'Example Employer, Sample Studio')
+    monkeypatch.setenv('VOCANAUT_EXCLUDE_1C_SPECIALIZATION', 'true')
+    monkeypatch.setenv('VOCANAUT_EXCLUDED_EMPLOYERS', 'Example Employer, Sample Studio')
     engine = make_engine(tmp_path / 'filters.sqlite3')
     try:
         migrate(engine)

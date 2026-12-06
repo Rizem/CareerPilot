@@ -60,7 +60,7 @@ class HHConnection:
                                         "state": state, "code_challenge": challenge, "code_challenge_method": "S256"})
 
     def client(self, data: dict[str, object], *, authenticated: bool = False) -> httpx.AsyncClient:
-        headers = {"HH-User-Agent": f"CareerPilot/0.2 ({data['contact']})"}
+        headers = {"HH-User-Agent": f"Vocanaut/0.2 ({data['contact']})"}
         if authenticated:
             headers["Authorization"] = "Bearer " + str(data["access_token"])
         return httpx.AsyncClient(base_url=API, headers=headers, timeout=20, follow_redirects=False, transport=self.transport)

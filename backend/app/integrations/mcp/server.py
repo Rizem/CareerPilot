@@ -1,4 +1,4 @@
-"""Local stdio MCP. Raw HH-derived records deliberately do not leave CareerPilot."""
+"""Local stdio MCP. Raw HH-derived records deliberately do not leave Vocanaut."""
 from typing import Any
 
 import httpx
@@ -6,12 +6,12 @@ from mcp.server.fastmcp import FastMCP
 
 from app.core.config import Settings
 
-mcp = FastMCP("CareerPilot local")
+mcp = FastMCP("Vocanaut local")
 
 
 def call(path: str, method: str = "GET", body: dict[str, object] | None = None) -> Any:
     with httpx.Client(base_url=f"http://127.0.0.1:{Settings().port}/api/v1", timeout=180, trust_env=False, follow_redirects=False) as client:
-        response = client.request(method, path, json=body, headers={"X-CareerPilot-Client": "local"})
+        response = client.request(method, path, json=body, headers={"X-Vocanaut-Client": "local"})
         response.raise_for_status()
         return response.json()
 
@@ -65,7 +65,7 @@ def career_agent_dashboard() -> dict[str, object]:
 
 @mcp.tool()
 def career_request_knowledge(topic: str, question: str, reason: str = "Нужен факт для персонализации") -> dict[str, object]:
-    """Create a knowledge question for manual owner confirmation in CareerPilot. Never supply/confirm answers yourself."""
+    """Create a knowledge question for manual owner confirmation in Vocanaut. Never supply/confirm answers yourself."""
     result = call("/agent/questions", "POST", {"topic": topic, "question": question, "reason": reason})
     return {"question_id": result["id"], "status": result["status"], "owner_review": True}
 

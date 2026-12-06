@@ -95,8 +95,8 @@ def chatgpt_result(request: Request, result: str = "failed") -> HTMLResponse:
     status = chatgpt_connection(request).status()
     success = result == "connected" and status["connection_state"] == "verified"
     outcome = "connected" if success else "failed"
-    message = "ChatGPT подключён. Вернитесь в CareerPilot и сохраните разрешение на обработку собственных материалов." if success else status.get("last_error") or "Авторизация не завершена. Проверьте состояние в CareerPilot."
-    return HTMLResponse(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>CareerPilot · ChatGPT</title><h1>{"Подключение завершено" if success else "Требуется проверка подключения"}</h1><p>{escape(message)}</p><p>Вернитесь в приложение CareerPilot. Состояние обновится автоматически.</p><a href="/?chatgpt={outcome}">Открыть веб-интерфейс CareerPilot</a></html>', headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
+    message = "ChatGPT подключён. Вернитесь в Vocanaut и сохраните разрешение на обработку собственных материалов." if success else status.get("last_error") or "Авторизация не завершена. Проверьте состояние в Vocanaut."
+    return HTMLResponse(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Vocanaut · ChatGPT</title><h1>{"Подключение завершено" if success else "Требуется проверка подключения"}</h1><p>{escape(message)}</p><p>Вернитесь в приложение Vocanaut. Состояние обновится автоматически.</p><a href="/?chatgpt={outcome}">Открыть веб-интерфейс Vocanaut</a></html>', headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
 
 
 @router.post("/chatgpt/models")
@@ -227,7 +227,7 @@ async def chatgpt_test(request: Request, db: DB) -> dict[str, object]:
     async with request.app.state.llm_lock:
         try:
             provider = await chatgpt_connection(request).provider()
-            result = await run_model(db, provider, "chatgpt_connection_test_v1", ModelTestResult, {"text": "This is a CareerPilot connection test. Confirm success in Russian."}, frozenset({Provenance.USER_SUPPLIED}))
+            result = await run_model(db, provider, "chatgpt_connection_test_v1", ModelTestResult, {"text": "This is a Vocanaut connection test. Confirm success in Russian."}, frozenset({Provenance.USER_SUPPLIED}))
         except ModelError as exc:
             raise HTTPException(400, str(exc)) from exc
     return {"summary": result.summary, "usage": provider.usage}

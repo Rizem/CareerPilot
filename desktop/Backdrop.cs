@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 internal static class Backdrop
 {

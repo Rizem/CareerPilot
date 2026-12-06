@@ -28,7 +28,7 @@ def chatgpt_budget_status(db: Session, daily_limit: int, monthly_limit: int, *, 
                 "requests": len(rows), "actual_tokens": sum(r.usage.get("total_tokens", 0) for r in rows),
                 "estimated_requests": sum("total_tokens" not in r.usage for r in rows)}
 
-    return {"scope": "careerpilot_only", "timezone": "UTC", "daily": period(daily, daily_limit), "monthly": period(records, monthly_limit)}
+    return {"scope": "vocanaut_only", "timezone": "UTC", "daily": period(daily, daily_limit), "monthly": period(records, monthly_limit)}
 
 
 async def run_model(db: Session, provider: CompatibleLLMProvider, task: str, schema: type[T], inputs: dict[str, object], provenance: frozenset[Provenance]) -> T:  # noqa: UP047

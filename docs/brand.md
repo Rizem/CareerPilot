@@ -1,6 +1,6 @@
-# CareerPilot visual identity
+# Vocanaut visual identity
 
-- Product mark: existing desktop vector in desktop/Brand.xaml; Windows icon is desktop/CareerPilot.ico.
+- Product mark: existing desktop vector in desktop/Brand.xaml; Windows icon is desktop/Vocanaut.ico.
 - Website: dark forest background (#0B1412), dark teal surfaces (#122420), border (#28423B), high-contrast text (#EFF7F4), muted text (#A9BEB7), accent mint (#80E0C0).
 - Typography: Segoe UI and system sans serif. Do not redistribute system font files.
 - Banner: [brand.svg](assets/brand.svg).

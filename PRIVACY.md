@@ -1,6 +1,6 @@
 # Privacy
 
-CareerPilot is a local application for one user. It processes intentionally imported vacancy descriptions, resumes, professional facts, evidence documents, search settings, drafts, status events and usage records. SQLite and associated files live in the installation's data directory when started from the desktop; an independently started backend can use CAREERPILOT_DATA_DIR. Backups and logs can contain personal information. Do not commit or share this directory.
+Vocanaut is a local application for one user. It processes intentionally imported vacancy descriptions, resumes, professional facts, evidence documents, search settings, drafts, status events and usage records. SQLite and associated files live in the installation's data directory when started from the desktop; an independently started backend can use VOCANAUT_DATA_DIR. Backups and logs can contain personal information. Do not commit or share this directory.
 
 API secrets and authorization sessions are stored through Windows DPAPI for the current Windows user. Database content is not claimed to be encrypted at rest; protect the device and backups using OS security.
 

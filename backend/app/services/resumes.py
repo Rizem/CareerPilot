@@ -161,8 +161,8 @@ def export_resume(version: ResumeVersion, fmt: str) -> tuple[bytes, str]:
         from reportlab.pdfbase.ttfonts import TTFont
         from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
         font = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / "arial.ttf"
-        pdfmetrics.registerFont(TTFont("CareerPilotArial", str(font)))
-        style = ParagraphStyle("resume", fontName="CareerPilotArial", fontSize=11, leading=15)
+        pdfmetrics.registerFont(TTFont("VocanautArial", str(font)))
+        style = ParagraphStyle("resume", fontName="VocanautArial", fontSize=11, leading=15)
         buffer = io.BytesIO()
         SimpleDocTemplate(buffer).build([item for line in text.splitlines() for item in (Paragraph(escape(line), style), Spacer(1, 6))])
         return buffer.getvalue(), "application/pdf"

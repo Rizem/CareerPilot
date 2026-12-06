@@ -57,7 +57,7 @@ def fingerprint(root: Path) -> str:
 
 
 def current_version(root: Path) -> str:
-    value = ET.parse(root / "desktop/CareerPilot.Desktop.csproj").findtext(".//Version") or ""
+    value = ET.parse(root / "desktop/Vocanaut.Desktop.csproj").findtext(".//Version") or ""
     if not VERSION_RE.fullmatch(value):
         raise ValueError("Invalid project version.")
     return value
@@ -83,7 +83,7 @@ def validated_exe(root: Path, entry: object) -> Path | None:
             return None
         exe = (root / relative).resolve()
         release = (root / "release").resolve()
-        if not exe.is_relative_to(release) or exe.name != "CareerPilot.exe" or not exe.is_file():
+        if not exe.is_relative_to(release) or exe.name != "Vocanaut.exe" or not exe.is_file():
             return None
         return exe if digest(exe) == sha else None
     except (OSError, ValueError):
@@ -114,7 +114,7 @@ def release_lock(root: Path):
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError as exc:
-            raise RuntimeError("Another CareerPilot update is already running.") from exc
+            raise RuntimeError("Another Vocanaut update is already running.") from exc
         try:
             yield
         finally:
@@ -129,8 +129,8 @@ def check_exe(exe: Path) -> None:
 
 def sync_alias(root: Path, exe: Path) -> bool:
     """Keep legacy direct EXE location current; never stop a running application."""
-    alias = root / "release/CareerPilot.exe"
-    tmp = alias.with_name("CareerPilot." + uuid.uuid4().hex + ".tmp")
+    alias = root / "release/Vocanaut.exe"
+    tmp = alias.with_name("Vocanaut." + uuid.uuid4().hex + ".tmp")
     try:
         wanted = digest(exe)
         if alias.is_file():
@@ -138,7 +138,7 @@ def sync_alias(root: Path, exe: Path) -> bool:
             if prior == wanted:
                 return True
             # Preserve an older direct EXE if not already present as a numbered build.
-            old = root / "release" / ("archive-" + prior[:12]) / "CareerPilot.exe"
+            old = root / "release" / ("archive-" + prior[:12]) / "Vocanaut.exe"
             if not old.exists():
                 old.parent.mkdir(exist_ok=True)
                 shutil.copy2(alias, old)
@@ -194,11 +194,11 @@ def publish(root: Path, *, force: bool = False) -> Path:
         env = os.environ.copy()
         env.update(DOTNET_CLI_HOME=str(root / ".cache/dotnet"), DOTNET_CLI_TELEMETRY_OPTOUT="1",
                    DOTNET_GENERATE_ASPNET_CERTIFICATE="false")
-        subprocess.run([str(dotnet), "publish", "CareerPilot.Desktop.csproj", "-c", "Release", "-r", "win-x64",
+        subprocess.run([str(dotnet), "publish", "Vocanaut.Desktop.csproj", "-c", "Release", "-r", "win-x64",
                         "--self-contained", "false", "-p:PublishSingleFile=true", "-p:DebugType=None",
                         "-p:DebugSymbols=false", "--ignore-failed-sources", "-o", str(folder), "-v", "minimal"],
                        cwd=root / "desktop", env=env, check=True, timeout=300)
-        exe = folder / "CareerPilot.exe"
+        exe = folder / "Vocanaut.exe"
         check_exe(exe)
         if fingerprint(root) != before:
             raise RuntimeError("Sources changed during build. Previous release stays active; run update again.")
@@ -209,7 +209,7 @@ def adopt(root: Path) -> Path:
     """Bootstrap the already built numbered release after a successful self-test."""
     with release_lock(root):
         version = current_version(root)
-        exe = root / "release" / version / "CareerPilot.exe"
+        exe = root / "release" / version / "Vocanaut.exe"
         if not exe.is_file():
             raise RuntimeError("Numbered release missing.")
         source = fingerprint(root)
@@ -227,7 +227,7 @@ def adopt(root: Path) -> Path:
                  and VERSION_RE.fullmatch(p.name) and version_tuple(p.name) < version_tuple(version)),
                 key=lambda p: version_tuple(p.name), reverse=True)
             for folder in candidates:
-                previous = folder / "CareerPilot.exe"
+                previous = folder / "Vocanaut.exe"
                 if not previous.is_file():
                     continue
                 try:
@@ -249,7 +249,7 @@ def rollback(root: Path) -> Path:
         check_exe(previous)
         write_state(root, {"active": state["previous"], "previous": state.get("active"), "pinned": True})
         sync_alias(root, previous)
-        print("Previous desktop release selected. Run Update_CareerPilot.cmd to resume updates.")
+        print("Previous desktop release selected. Run Update_Vocanaut.cmd to resume updates.")
         return previous
 
 
@@ -291,7 +291,7 @@ def main() -> int:
             return 0 if validated_exe(ROOT, state.get("active")) else 1
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        print(f"CareerPilot: {exc}", file=sys.stderr)
+        print(f"Vocanaut: {exc}", file=sys.stderr)
         return 1
 
 

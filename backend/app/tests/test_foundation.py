@@ -17,7 +17,7 @@ class FoundationTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.settings = Settings(data_dir=Path(self.tmp.name), dry_run=False)
-        self.headers = {"X-CareerPilot-Client": "local"}
+        self.headers = {"X-Vocanaut-Client": "local"}
 
     def tearDown(self) -> None:
         self.tmp.cleanup()

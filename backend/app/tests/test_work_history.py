@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from app.core.config import Settings
 from app.main import create_app
 
-H = {"X-CareerPilot-Client": "local"}
+H = {"X-Vocanaut-Client": "local"}
 
 
 def test_work_handoff_public_only(tmp_path: Path) -> None:

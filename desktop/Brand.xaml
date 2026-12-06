@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!-- The same vector is used in the window, sidebar, and multi-resolution EXE icon. -->
-  <DrawingImage x:Key="CareerPilotBrand">
+  <DrawingImage x:Key="VocanautBrand">
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Geometry="M72,5 H184 C224,5 251,32 251,72 V184 C251,224 224,251 184,251 H72 C32,251 5,224 5,184 V72 C5,32 32,5 72,5 Z">

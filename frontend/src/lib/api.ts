@@ -17,7 +17,7 @@ export interface Capability {
 export interface AuditEvent { id: number; action: string; decision: string; reason: string; created_at: string }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { 'X-CareerPilot-Client': 'local' }
+  const headers: Record<string, string> = { 'X-Vocanaut-Client': 'local' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const response = await fetch(`/api/v1${path}`, { method, headers, ...(body !== undefined ? {body:JSON.stringify(body)} : {}) })
   if (!response.ok) throw new Error(`Ошибка локального API (${response.status})`)

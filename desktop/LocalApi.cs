@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 internal sealed class LocalApi : IDisposable
 {
@@ -15,16 +15,16 @@ internal sealed class LocalApi : IDisposable
     public string Root { get; }
     public LocalApi()
     {
-        _http.DefaultRequestHeaders.Add("X-CareerPilot-Client", "local");
+        _http.DefaultRequestHeaders.Add("X-Vocanaut-Client", "local");
         Root = FindRoot(AppContext.BaseDirectory);
     }
     internal static string FindRoot(string start)
     {
-        static bool IsRoot(string p) => File.Exists(Path.Combine(p, "Start_CareerPilot_Agent.cmd")) && File.Exists(Path.Combine(p, "backend", "app", "main.py"));
+        static bool IsRoot(string p) => File.Exists(Path.Combine(p, "Start_Vocanaut_Agent.cmd")) && File.Exists(Path.Combine(p, "backend", "app", "main.py"));
         var folder = new DirectoryInfo(start);
         while (folder != null) { if (IsRoot(folder.FullName)) return folder.FullName; folder = folder.Parent; }
         // Only an explicit installation tree is supported; no build-machine paths.
-        throw new InvalidOperationException("Не найдена установленная папка CareerPilot Agent. Запустите CareerPilot.exe из исходной папки проекта.");
+        throw new InvalidOperationException("Не найдена установленная папка Vocanaut Agent. Запустите Vocanaut.exe из исходной папки проекта.");
     }
     public async Task Connect()
     {
@@ -35,8 +35,8 @@ internal sealed class LocalApi : IDisposable
         if (!File.Exists(executable)) throw new InvalidOperationException("Не найден Python в backend/.venv. Сначала установите зависимости проекта.");
         var info = new ProcessStartInfo(executable) { WorkingDirectory = backend, UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden };
         foreach (var arg in new[] { "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8768", "--no-access-log" }) info.ArgumentList.Add(arg);
-        info.Environment["CAREERPILOT_PORT"] = "8768";
-        info.Environment["CAREERPILOT_DATA_DIR"] = Path.Combine(Root, "data");
+        info.Environment["VOCANAUT_PORT"] = "8768";
+        info.Environment["VOCANAUT_DATA_DIR"] = Path.Combine(Root, "data");
         _ownedBackend = Process.Start(info) ?? throw new InvalidOperationException("Не удалось запустить ядро.");
         for (int i = 0; i < 40; i++)
         {
@@ -54,8 +54,8 @@ internal sealed class LocalApi : IDisposable
             using var health = await _http.GetAsync("health", cancel.Token);
             if (!health.IsSuccessStatusCode) return false;
             var payload = JsonNode.Parse(await health.Content.ReadAsStringAsync(cancel.Token));
-            if (payload?["api_revision"]?.ToString() != "pilot-13")
-                throw new InvalidOperationException("На порту 8768 работает несовместимое ядро CareerPilot. Закрой приложение и запусти Restart_CareerPilot_Backend.cmd из папки проекта.");
+            if (payload?["api_revision"]?.ToString() != "vocanaut-1")
+                throw new InvalidOperationException("На порту 8768 работает несовместимое ядро Vocanaut. Закрой приложение и запусти Restart_Vocanaut_Backend.cmd из папки проекта.");
             using var marker = await _http.GetAsync("agent/dashboard", cancel.Token);
             return marker.IsSuccessStatusCode && JsonNode.Parse(await marker.Content.ReadAsStringAsync(cancel.Token))?["confirmed_facts"] != null;
         }

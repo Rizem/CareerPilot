@@ -10,7 +10,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow : Window
 {
@@ -67,7 +67,7 @@ public partial class MainWindow : Window
         chatgptTimer.Tick += async (_, _) => await RefreshChatGPTStatus();
         Loaded += async (_, _) => { await Connect(); chatgptTimer.Start(); };
         Closed += (_, _) => { chatgptTimer.Stop(); SaveAppearance(); api?.Dispose(); };
-        Closing += (_, e) => { if (busy) { e.Cancel = true; MessageBox.Show(this, "Дождитесь завершения локальной операции перед закрытием.", "CareerPilot", MessageBoxButton.OK, MessageBoxImage.Information); } };
+        Closing += (_, e) => { if (busy) { e.Cancel = true; MessageBox.Show(this, "Дождитесь завершения локальной операции перед закрытием.", "Vocanaut", MessageBoxButton.OK, MessageBoxImage.Information); } };
     }
     private void ApplyMaterial(bool acrylic)
     {
@@ -107,7 +107,7 @@ public partial class MainWindow : Window
                 error.Children.Add(Action("Повторить", async () => { api ??= new LocalApi(); await api.Connect(); await LoadPage(); }, true));
                 Page.Children.Add(Frame(error));
             }
-            else MessageBox.Show(this, ex.Message, "CareerPilot · ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            else MessageBox.Show(this, ex.Message, "Vocanaut · ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { busy = false; Navigation.IsEnabled = Page.IsEnabled = PauseButton.IsEnabled = true; _ = RefreshChatGPTStatus(); }
     }
@@ -180,7 +180,7 @@ public partial class MainWindow : Window
         ChatGPTBudgetText.Text=budget is not null && Bool(status,"signed_in")?$"Бюджет CP: день {ChatGPTPercent(budget["daily"])} · мес. {ChatGPTPercent(budget["monthly"])}":"Лимиты подписки: в ChatGPT";
         var diagnostic=status?["authorization_diagnostic"];
         ChatGPTLimitText.Text=Bool(diagnostic,"failed")?"Ошибка: открой подробности":state=="authorizing"?"Ожидается возврат браузера":limited?"Последний запрос: ограничен":state=="verified"?$"Проверено: {ChatGPTCheckedAt(status)}":"Лимиты тарифа: в ChatGPT";
-        ChatGPTStatusButton.ToolTip=$"{ChatGPTStateLabel(status)}\nМодель: {S(status,"model")}\nПоследняя успешная проверка: {ChatGPTCheckedAt(status)}\nЦифры бюджета относятся только к CareerPilot, не к подписке. Нажми для подробностей.";
+        ChatGPTStatusButton.ToolTip=$"{ChatGPTStateLabel(status)}\nМодель: {S(status,"model")}\nПоследняя успешная проверка: {ChatGPTCheckedAt(status)}\nЦифры бюджета относятся только к Vocanaut, не к подписке. Нажми для подробностей.";
     }
     private async Task RefreshChatGPTStatus()
     {
@@ -257,7 +257,7 @@ public partial class MainWindow : Window
     }
     private void ShowDialog(string title, string content)
     {
-        var panel = Card(title, content); var dialog = new Window { Owner = this, Title = title, Width = 530, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize, Content = Frame(panel), Background = Brush("#18283D"), Icon = (ImageSource)FindResource("CareerPilotBrand") };
+        var panel = Card(title, content); var dialog = new Window { Owner = this, Title = title, Width = 530, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize, Content = Frame(panel), Background = Brush("#18283D"), Icon = (ImageSource)FindResource("VocanautBrand") };
         var button = new Button { Content = "Закрыть", HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(14, 8, 14, 8), Margin = new Thickness(0, 12, 0, 0) }; button.Click += (_, _) => dialog.Close(); panel.Children.Add(button);
         dialog.SourceInitialized += (_, _) => Backdrop.Apply(dialog, acrylic: true); dialog.ShowDialog();
     }

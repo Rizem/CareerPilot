@@ -13,7 +13,7 @@ from app.services.agent import analyze, retrieve
 from app.services.catalog import initialize
 from app.tests.test_stage1 import immediate
 
-HEADERS = {"X-CareerPilot-Client": "local"}
+HEADERS = {"X-Vocanaut-Client": "local"}
 
 
 def test_question_answer_retrieval_and_stale(tmp_path: Path) -> None:

@@ -24,9 +24,9 @@ if errorlevel 1 (
     exit /b 1
 )
 popd
-if not exist "release\desktop\CareerPilot.exe" (
+if not exist "release\desktop\Vocanaut.exe" (
     echo No prebuilt release found. For a source installation, install the .NET 10 SDK and follow docs\installation.md.
     exit /b 1
 )
-echo CareerPilot dependencies installed. Use Launch_CareerPilot.cmd.
+echo Vocanaut dependencies installed. Use Launch_Vocanaut.cmd.
 exit /b 0

@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 // Consistent 24px outline system; the stroke, cap and join are shared by all screens.
 internal static class FluentIcons

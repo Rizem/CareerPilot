@@ -101,7 +101,7 @@ def test_local_hh_workflow(tmp_path: Path) -> None:
 
 
 def test_manual_http_routes(tmp_path: Path) -> None:
-    headers = {"X-CareerPilot-Client": "local"}
+    headers = {"X-Vocanaut-Client": "local"}
     with TestClient(create_app(Settings(data_dir=tmp_path)), base_url="http://127.0.0.1:8765") as client:
         profile_id = client.get("/api/v1/search-profiles").json()[0]["id"]
         response = client.post("/api/v1/vacancies/manual-hh", headers=headers, json={"title": "Test PM", "employer": "Test", "url": "https://hh.ru/vacancy/123456"})

@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow
 {

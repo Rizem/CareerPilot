@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 public partial class MainWindow
 {
@@ -18,7 +18,7 @@ public partial class MainWindow
     {
         var llm=await api!.Get("integrations/llm/status");var consent=await api.Get("agent/mcp-consent");
         var look=Card("Внешний вид", "Acrylic — размытие заднего плана, Mica — приглушённый материал рабочего стола. При недоступности эффектов используется сплошной тёмный фон.");
-        look.Children.Add(Actions(Action("Acrylic",()=>{ApplyMaterial(true);return Task.CompletedTask;},true),Action("Mica",()=>{ApplyMaterial(false);return Task.CompletedTask;}),Action("Сплошной фон",()=>{ApplySolidMaterial();return Task.CompletedTask;}),Action("Пример диалога",()=>{ShowDialog("Подтверждение", "Это системный диалог CareerPilot с материалом Desktop Acrylic на поддерживаемой версии Windows 11.");return Task.CompletedTask;})));
+        look.Children.Add(Actions(Action("Acrylic",()=>{ApplyMaterial(true);return Task.CompletedTask;},true),Action("Mica",()=>{ApplyMaterial(false);return Task.CompletedTask;}),Action("Сплошной фон",()=>{ApplySolidMaterial();return Task.CompletedTask;}),Action("Пример диалога",()=>{ShowDialog("Подтверждение", "Это системный диалог Vocanaut с материалом Desktop Acrylic на поддерживаемой версии Windows 11.");return Task.CompletedTask;})));
         look.Children.Add(BuildAppearanceControls(false)); Add(look);
         var chat=await api.Get("integrations/chatgpt/status");
         var cg=Card("ChatGPT · подписка",$"{ChatGPTStateLabel(chat)} · {S(chat,"email")} · модель: {S(chat,"model")}");
@@ -29,7 +29,7 @@ public partial class MainWindow
         var budget=chat?["local_budget"];
         if(budget is not null)
         {
-            cg.Children.Add(Line("Бюджет CareerPilot — не квота подписки. Расчёт по UTC; включает резерв неизвестных расходов."));
+            cg.Children.Add(Line("Бюджет Vocanaut — не квота подписки. Расчёт по UTC; включает резерв неизвестных расходов."));
             foreach(var (key,label) in new[]{("daily","Сегодня"),("monthly","Этот месяц")})
             {
                 var period=budget[key];var limit=Num(period,"limit");var used=Num(period,"counted");
@@ -42,7 +42,7 @@ public partial class MainWindow
         if(S(chat,"last_error","")!="")cg.Children.Add(Line(S(chat,"last_error"),true));
         var diagnostic=chat?["authorization_diagnostic"];
         if(S(diagnostic,"stage","")!="")cg.Children.Add(Line($"Авторизация: {S(diagnostic,"message")} · {ChatGPTCheckedAt(diagnostic,"checked_at")}",true));
-        if(Bool(chat,"pending"))cg.Children.Add(Line("Ожидается завершение входа в браузере. Не закрывайте CareerPilot до возврата на локальный callback.",true));
+        if(Bool(chat,"pending"))cg.Children.Add(Line("Ожидается завершение входа в браузере. Не закрывайте Vocanaut до возврата на локальный callback.",true));
         var accounts=Choice(Rows(chat,"profiles").Select(x=>(S(x,"id"),S(x,"email"))).Prepend(("","Новое подключение")),S(chat,"retry_profile_id",""));
         Field(cg,"Аккаунт / подключение",accounts);
         cg.Children.Add(Actions(Action("Continue with ChatGPT",async()=>{var id=Selected(accounts);var r=await api.Post("integrations/chatgpt/authorize",new{profile_id=string.IsNullOrEmpty(id)?null:id});if(!Uri.TryCreate(S(r,"url"),UriKind.Absolute,out var url)||url.Scheme!="https"||url.Host!="auth.openai.com"||url.AbsolutePath!="/api/accounts/authorize"||url.UserInfo.Length!=0||!url.IsDefaultPort)throw new InvalidOperationException("Некорректный адрес авторизации.");Process.Start(new ProcessStartInfo(url.AbsoluteUri){UseShellExecute=true});},true),Action("Обновить статус",()=>LoadPage())));
@@ -64,7 +64,7 @@ public partial class MainWindow
         foreach(var cloud in new[]{false,true})
         {
             var state=llm?[cloud?"cloud":"local_llm"];var p=Card(cloud?"Облачная LLM":"Локальная LLM",Bool(state,"configured")?$"Настроена: {S(state,"model")}":"Не настроена");var model=Input(S(state,"model",cloud?"":"qwen3.5:9b"));var url=Input(cloud?"":"http://127.0.0.1:11434/v1");var secret=new PasswordBox{Margin=new Thickness(0,3,0,9),Padding=new Thickness(8),MinHeight=34};var tokens=Input("4096");var materialConsent=Check("Разрешаю запросы только с собственными разрешёнными публичными материалами",Bool(state,"consent"));Field(p,"Модель",model);Field(p,"Base URL",url);Field(p,"API-ключ (не отображается и хранится DPAPI)",secret);Field(p,"Максимум output tokens",tokens);if(cloud)p.Children.Add(materialConsent);
-            p.Children.Add(Actions(Action("Сохранить конфигурацию",async()=>{await api.Post("integrations/llm/config",new{model=model.Text,base_url=url.Text,api_key=secret.Password,cloud,consent=cloud&&materialConsent.IsChecked==true,max_output_tokens=int.Parse(tokens.Text),max_input_chars=12000});await LoadPage();},true),Action("Тест на нейтральном тексте",async()=>{var result=await api.Post("integrations/llm/test",new{cloud,text="Локальный тест CareerPilot. Сообщи, что тест выполнен."});ShowDialog("Результат",Json(result));})));Add(p);
+            p.Children.Add(Actions(Action("Сохранить конфигурацию",async()=>{await api.Post("integrations/llm/config",new{model=model.Text,base_url=url.Text,api_key=secret.Password,cloud,consent=cloud&&materialConsent.IsChecked==true,max_output_tokens=int.Parse(tokens.Text),max_input_chars=12000});await LoadPage();},true),Action("Тест на нейтральном тексте",async()=>{var result=await api.Post("integrations/llm/test",new{cloud,text="Локальный тест Vocanaut. Сообщи, что тест выполнен."});ShowDialog("Результат",Json(result));})));Add(p);
         }
         var hh=Card("HeadHunter · источники", "Реальные внешние записи отключены. Доступ к обычному сайту — только через явно открываемые страницы.");hh.Children.Add(Details("Статус существующей интеграции",Json(await api.Get("integrations/hh/status"))));hh.Children.Add(Details("Capabilities",Json(await api.Get("capabilities"))));Add(hh);
     }

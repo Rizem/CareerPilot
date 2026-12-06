@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace CareerPilot.Desktop;
+namespace Vocanaut.Desktop;
 
 internal static class IconWriter
 {

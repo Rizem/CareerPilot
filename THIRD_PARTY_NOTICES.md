@@ -1,6 +1,6 @@
 # Third-party notices
 
-CareerPilot's source is separately licensed under PolyForm Noncommercial. The following independently licensed components are referenced by the build and dependency manifests. No rights over those components are claimed by CareerPilot.
+Vocanaut's source is separately licensed under PolyForm Noncommercial. The following independently licensed components are referenced by the build and dependency manifests. No rights over those components are claimed by Vocanaut.
 
 | Component | License family (installed Python distribution metadata where applicable) |
 |---|---|

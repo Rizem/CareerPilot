@@ -9,7 +9,7 @@ def backup_database(source: Path, directory: Path) -> Path:
         raise FileNotFoundError(source)
     directory.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")  # noqa: UP017
-    target = directory / f"careerpilot-{stamp}.sqlite3"
+    target = directory / f"vocanaut-{stamp}.sqlite3"
     with closing(sqlite3.connect(source)) as original, closing(sqlite3.connect(target)) as destination:
         original.backup(destination)
         if destination.execute("PRAGMA integrity_check").fetchone() != ("ok",):

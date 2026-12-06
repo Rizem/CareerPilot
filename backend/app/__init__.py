@@ -1,1 +1,1 @@
-"""CareerPilot modular monolith."""
+"""Vocanaut modular monolith."""

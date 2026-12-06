@@ -26,7 +26,7 @@ DB = Annotated[Session, Depends(get_db)]
 @router.get("/health")
 def health(db: DB) -> dict[str, str]:
     db.execute(select(1))
-    return {"status": "ok", "database": "ok", "mode": "mock", "api_revision": "pilot-13"}
+    return {"status": "ok", "database": "ok", "mode": "mock", "api_revision": "vocanaut-1"}
 
 
 def status(db: Session, *, local: bool = False, cloud: bool = False) -> StatusView:

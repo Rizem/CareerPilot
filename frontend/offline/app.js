@@ -50,7 +50,7 @@ const yes = (fd,k)=>fd.has(k);
 const list = str=>str.split(',').map(x=>x.trim()).filter(Boolean);
 const json = value=>JSON.stringify(value,null,2);
 async function api(path,method='GET',body){
-  const headers={'X-CareerPilot-Client':'local'};
+  const headers={'X-Vocanaut-Client':'local'};
   if(body!==undefined && !(body instanceof FormData)) headers['Content-Type']='application/json';
   const response=await fetch('/api/v1'+path,{method,headers,body:body===undefined?undefined:body instanceof FormData?body:JSON.stringify(body)});
   if(!response.ok){let message=`Ошибка API ${response.status}`;try{const data=await response.json();message=typeof data.detail==='string'?data.detail:message}catch{} throw Error(message)}

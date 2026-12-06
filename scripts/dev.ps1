@@ -41,11 +41,11 @@ try {
     try {
         $ready = $false
         for ($i = 0; $i -lt 30; $i++) {
-            if ($process.HasExited) { throw "CareerPilot backend failed to start. See $logDir\backend-error.log" }
+            if ($process.HasExited) { throw "Vocanaut backend failed to start. See $logDir\backend-error.log" }
             try { $health = Invoke-RestMethod "$baseUrl/api/v1/health" -TimeoutSec 1; if ($health.status -eq 'ok') { $ready = $true; break } } catch { Start-Sleep -Seconds 1 }
         }
         if (-not $ready) { throw "Backend health check timed out. See $logDir\backend-error.log" }
-        Write-Host "CareerPilot Agent 3.0 (local, external writes disabled): $baseUrl"
+        Write-Host "Vocanaut Agent 3.0 (local, external writes disabled): $baseUrl"
         if (-not $NoBrowser -and -not $BackendOnly) { Start-Process $baseUrl }
         Wait-Process -Id $process.Id
     } finally { if (-not $process.HasExited) { Stop-Process -Id $process.Id } }
