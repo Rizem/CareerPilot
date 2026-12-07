@@ -19,6 +19,8 @@ data/
 !frontend/offline/index.html
 !docs/index.html
 !docs/en/index.html
+!docs/creator/index.html
+!docs/en/creator/index.html
 *_files/
 *.zip
 *.exe

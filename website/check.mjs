@@ -38,3 +38,13 @@ for(const [lang,file] of pages){
   console.log(`${lang}: ${ids.length} unique IDs; metadata, section presence and static resources OK.`);
 }
 console.log(`Verified ${resources} local resource references, ${anchorCount} internal anchors; interactive state shape ${JSON.stringify(shape)}.`);
+for(const [lang,folder] of [['ru','creator'],['en','en/creator']]){
+  const file=join(docs,folder,'index.html'),html=await readFile(file,'utf8');
+  assert.match(html,new RegExp(`<html lang="${lang}">`));
+  assert.match(html,/<h1>[^<]+<\/h1>/);
+  for(const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
+    if(url.startsWith('https://')||url.startsWith('#'))continue;
+    const p=resolve(dirname(file),url);await access(url.endsWith('/')?join(p,'index.html'):p);
+  }
+}
+console.log('Creator pages: RU/EN links and resources OK.');

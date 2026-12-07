@@ -27,6 +27,12 @@
     currentScreen = (index + data.screens.length) % data.screens.length;
     const s = data.screens[currentScreen];
     if (!s) return;
+    $('gallery-picture').hidden = !!s.demo;
+    $('gallery-demo').hidden = !s.demo;
+    $('zoom').hidden = !!s.demo;
+    $('gallery-label').textContent = s.caption;
+    pressed(screenButtons, screenButtons[currentScreen]);
+    if(s.demo) return;
     source.srcset = `${media(`${s.image}-780.webp`)} 780w, ${media(`${s.image}.webp`)} ${s.image === 'analytics' ? 1460 : 1560}w`;
     source.sizes = '(max-width: 760px) 94vw, 1000px';
     gallery.src = media(`${s.image}.png`);
@@ -40,13 +46,19 @@
   screenButtons.forEach((button, i) => button.addEventListener('click', () => showScreen(i)));
   $('zoom').addEventListener('click', () => { showScreen(currentScreen, true); dialog.showModal(); $('close-zoom').focus(); });
   $('close-zoom').addEventListener('click', () => dialog.close());
-  $('lightbox-prev').addEventListener('click', () => showScreen(currentScreen - 1, true));
-  $('lightbox-next').addEventListener('click', () => showScreen(currentScreen + 1, true));
+  $('lightbox-prev').hidden=true;
+  $('lightbox-next').hidden=true;
   dialog.addEventListener('close', () => $('zoom').focus());
-  dialog.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); showScreen(currentScreen - 1, true); } else if (e.key === 'ArrowRight') { e.preventDefault(); showScreen(currentScreen + 1, true); } });
 
   // Deterministic examples only. No model requests or personal inputs.
   const mission = all('[data-step]');
+  function bindStageControls(kind,buttons){
+    const prev=document.querySelector(`[data-${kind}-prev]`),next=document.querySelector(`[data-${kind}-next]`);
+    const active=()=>buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    const select=delta=>buttons[(active()+delta+buttons.length)%buttons.length]?.click();
+    prev?.addEventListener('click',()=>select(-1));next?.addEventListener('click',()=>select(1));
+    buttons.forEach((button,i)=>button.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const target=buttons[(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];target.click();target.focus();}}));
+  }
   mission.forEach((button, i) => button.addEventListener('click', () => {
     const step = data.mission[i]; if (!step) return;
     $('step-count').textContent = `${number(i)} / ${String(data.mission.length).padStart(2, '0')}`;
@@ -55,6 +67,7 @@
     document.querySelector('.flow-track span').style.width = `${(i + 1) / data.mission.length * 100}%`;
     pressed(mission, button);
   }));
+  bindStageControls('mission',mission);
   const knowledge = all('[data-knowledge]');
   knowledge.forEach((button, i) => button.addEventListener('click', () => {
     const n = data.knowledge[i]; if (!n) return;
@@ -67,12 +80,24 @@
     $('workflow-title').textContent = w.name; $('workflow-copy').textContent = w.detail;
     $('workflow-control').textContent = w.control; $('workflow-result').textContent = w.result; pressed(workflow, button);
   }));
+  bindStageControls('workflow',workflow);
   const nodes = all('[data-node]');
   nodes.forEach(button => button.addEventListener('click', () => {
     const node = data.nodes.find(n => n.id === button.dataset.node); if (!node) return;
     $('node-title').textContent = node.title; $('node-desc').textContent = node.detail;
     $('node-tech').textContent = node.tech; pressed(nodes, button);
+    const layer=button.closest('.arch-layer');
+    document.querySelectorAll('.arch-layer').forEach(el=>el.classList.toggle('layer-selected',el===layer));
+    document.querySelector('.architecture-map').classList.toggle('external-selected',node.id==='providers');
   }));
+  const trace=document.querySelector('[data-arch-trace]');
+  trace?.addEventListener('click',()=>{
+    const enabled=trace.getAttribute('aria-pressed')!=='true';
+    trace.setAttribute('aria-pressed',String(enabled));
+    document.querySelector('.architecture-map').classList.toggle('trace-active',enabled);
+    $('arch-trace-caption').hidden=!enabled;
+    nodes.forEach(node=>node.classList.toggle('route-node',enabled&&['desktop','api','agent','storage'].includes(node.dataset.node)));
+  });
 
   // Motion is optional, paused offscreen and when the document is hidden.
   const motion = all('[data-motion-toggle]');
