@@ -33,12 +33,12 @@
     $('gallery-label').textContent = s.caption;
     pressed(screenButtons, screenButtons[currentScreen]);
     if(s.demo) return;
-    source.srcset = `${media(`${s.image}-780.webp`)} 780w, ${media(`${s.image}.webp`)} ${s.image === 'analytics' ? 1460 : 1560}w`;
-    source.sizes = '(max-width: 760px) 94vw, 1000px';
+    source.srcset = `${media(`${s.image}-780.webp`)} 780w, ${media(`${s.image}.webp`)} ${s.image === 'analytics-detail' ? 1162 : s.image === 'analytics' ? 1460 : 1560}w`;
+    source.sizes = '(max-width: 760px) 94vw, (min-width: 2200px) 1400px, (min-width: 1800px) 1100px, 70vw';
     gallery.src = media(`${s.image}.png`);
     gallery.alt = s.alt;
-    gallery.width = s.image === 'analytics' ? 1460 : 1560;
-    gallery.height = s.image === 'analytics' ? 940 : 920;
+    gallery.width = s.image === 'analytics-detail' ? 1162 : s.image === 'analytics' ? 1460 : 1560;
+    gallery.height = s.image === 'analytics-detail' ? 394 : s.image === 'analytics' ? 940 : 920;
     $('gallery-label').textContent = s.caption;
     pressed(screenButtons, screenButtons[currentScreen]);
     if (updateDialog) { $('large-img').src = media(`${s.image}.png`); $('large-img').alt = s.alt; $('large-img').width = gallery.width; $('large-img').height = gallery.height; $('large-caption').textContent = s.caption; }
@@ -85,14 +85,14 @@
   }
   function runMission(){
     stopMission('ready');missionRunning=true;setMissionStatus('running');selectMission(0);
-    const advance=()=>{if(!missionRunning)return;if(missionIndex>=data.mission.length-1){selectMission(missionIndex,true);stopMission('done');return;}selectMission(missionIndex+1);missionTimer=setTimeout(advance,1700);};
-    missionTimer=setTimeout(advance,1700);
+    const advance=()=>{if(!missionRunning)return;if(missionIndex>=data.mission.length-1){selectMission(missionIndex,true);stopMission('done');return;}selectMission(missionIndex+1);missionTimer=setTimeout(advance,2700);};
+    missionTimer=setTimeout(advance,2700);
   }
   mission.forEach((button,i)=>button.addEventListener('click',()=>{if(missionRunning)stopMission();selectMission(i);setMissionStatus('ready');}));
   missionRun?.addEventListener('click',runMission);
   missionStop?.addEventListener('click',()=>stopMission());
   missionReset?.addEventListener('click',()=>{stopMission('ready');selectMission(0)});
-  all('.cinematic-hero .actions a[href="#mission"],.cinematic-final .actions a[href="#mission"]').forEach(anchor=>anchor.addEventListener('click',()=>runMission()));
+  all('.cinematic-hero .actions a[href="#mission"],.cinematic-final .actions a[href="#mission"]').forEach(anchor=>anchor.addEventListener('click',()=>{const target=$('mission');if('IntersectionObserver' in window&&target){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();runMission();}},{threshold:.16});observer.observe(target);}else runMission();}));
   selectMission(0);
   bindStageControls('mission',mission);
   const autonomySlider=$('autonomy-slider'),autonomyButtons=all('[data-autonomy]');
@@ -114,7 +114,7 @@
     $('workflow-control').textContent = w.control; $('workflow-result').textContent = w.result; pressed(workflow, button);document.querySelector('.workflow-rail').style.setProperty('--route-progress',`${i/(workflow.length-1)*100}%`);workflow.forEach((b,j)=>b.classList.toggle('stage-completed',j<i));
   }));
   bindStageControls('workflow',workflow);
-  const workflowSection=$('workflow'),workflowRail=document.querySelector('.workflow-rail');
+  const workflowSection=null,workflowRail=null; // workflow progress follows the selected stage, not scroll position.
   if(workflowSection&&workflowRail){let ticking=false;const updateRoute=()=>{const box=workflowSection.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(innerHeight-box.top)/(box.height+Math.min(160,innerHeight*.2))));workflowRail.style.setProperty('--scroll-progress',`${progress*100}%`);ticking=false;};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateRoute);}},{passive:true});updateRoute();}
   const nodes = all('[data-node]');
   nodes.forEach(button => button.addEventListener('click', () => {
@@ -123,14 +123,14 @@
     $('node-tech').textContent = node.tech; pressed(nodes, button);
     const layer=button.closest('.arch-layer');
     document.querySelectorAll('.arch-layer').forEach(el=>el.classList.toggle('layer-selected',el===layer));
-    document.querySelector('.architecture-map').classList.toggle('external-selected',node.id==='providers');
+    document.querySelector('.architecture-map').classList.toggle('external-selected',node.id.endsWith('-model'));
   }));
   const modes=all('[data-arch-mode]'),archMap=document.querySelector('.architecture-map');
   modes.forEach(button=>button.addEventListener('click',()=>{
     const mode=button.dataset.archMode,request=mode==='request',privacy=mode==='privacy';pressed(modes,button);
     archMap.classList.toggle('trace-active',request);archMap.classList.toggle('privacy-active',privacy);$('arch-trace-caption').hidden=!request;$('arch-privacy-caption').hidden=!privacy;
     $('arch-mode-caption').textContent=button.querySelector('small').textContent;
-    nodes.forEach(node=>{node.classList.toggle('route-node',request&&['desktop','api','agent','storage'].includes(node.dataset.node));node.classList.toggle('privacy-node',privacy&&['storage','privacy','providers'].includes(node.dataset.node));});
+    nodes.forEach(node=>{node.classList.toggle('route-node',request&&['desktop','api','agent','storage'].includes(node.dataset.node));node.classList.toggle('privacy-node',privacy&&['storage','privacy','cloud-model'].includes(node.dataset.node));});
     if(privacy)nodes.find(n=>n.dataset.node==='privacy')?.click();else if(request)nodes.find(n=>n.dataset.node==='agent')?.click();else nodes.find(n=>n.dataset.node==='desktop')?.click();
   }));
 
