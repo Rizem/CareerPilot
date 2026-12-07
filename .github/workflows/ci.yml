@@ -1,4 +1,4 @@
-name: Validate and package
+name: Проверка и упаковка
 on:
   push:
     branches: [main]
@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: Сборка и тесты
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,20 +19,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Python dependencies
+      - name: Зависимости Python
         working-directory: backend
         run: uv sync --locked --python 3.12
-      - name: Backend validation
+      - name: Проверка серверного ядра
         working-directory: backend
         run: |
           uv run --locked ruff check app
           uv run --locked mypy app --no-incremental
           uv run --locked pytest -q
-      - name: Offline web and site syntax
+      - name: Синтаксис веб-интерфейса и сайта
         run: |
           node --check frontend/offline/app.js
           node --check docs/assets/site.js
-      - name: Optional React workspace
+          node --check docs/assets/atlas.js
+          node --check docs/assets/orbit.js
+          node website/check.mjs
+          node scripts/check_docs.mjs
+      - name: Дополнительный React-интерфейс
         working-directory: frontend
         run: |
           npm install
@@ -39,20 +44,20 @@ jobs:
           npm run typecheck
           npm test
           npm run build
-      - name: Desktop build and self-test
+      - name: Сборка и самопроверка Windows
         run: |
           dotnet build desktop/Vocanaut.Desktop.csproj -c Release -p:DebugType=None -p:DebugSymbols=false
           $exe = Resolve-Path desktop/bin/Release/net10.0-windows/Vocanaut.exe
           $p = Start-Process -FilePath $exe -ArgumentList '--self-test' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw 'Desktop self-test failed' }
-      - name: Verify dependencies
+      - name: Проверка зависимостей
         working-directory: backend
         run: |
           uv export --locked --no-dev --format requirements-txt --output-file $env:RUNNER_TEMP/requirements.txt
           uvx pip-audit -r $env:RUNNER_TEMP/requirements.txt
-      - name: Package candidate
+      - name: Упаковка дистрибутива
         run: ./scripts/package_release.ps1 -BuildDirectory desktop/bin/Release/net10.0-windows -OutputDirectory artifacts
-      - name: Clean extraction and first-run smoke
+      - name: Проверка чистой установки и запуска
         shell: pwsh
         run: |
           $archive = Get-ChildItem artifacts/*.zip | Select-Object -First 1
@@ -95,17 +100,19 @@ jobs:
             artifacts/*.sha256
           retention-days: 14
   secrets:
+    name: Проверка секретов
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan complete public candidate history
+      - name: Проверка публичной истории на секреты
         run: |
           docker pull ghcr.io/gitleaks/gitleaks:v8.24.2
           docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.2 git --redact --no-banner /repo
   release:
+    name: Публикация релиза
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]')
     needs: [verify, secrets]
     runs-on: ubuntu-latest
@@ -117,7 +124,7 @@ jobs:
         with:
           name: Vocanaut-Windows-x64
           path: artifacts
-      - name: Publish verified release to current repository visibility
+      - name: Публикация проверенного релиза
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
