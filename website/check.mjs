@@ -21,7 +21,7 @@ for(const [lang,file] of pages){
     if(url.startsWith('https://')){assert.ok(url.startsWith('https://github.com/Rizem')||url.startsWith('https://rizem.github.io/Vocanaut/'),`Unexpected external URL: ${url}`);continue;}
     if(url.startsWith('#')){assert.ok(ids.includes(url.slice(1)),`Broken anchor ${url}`);anchorCount++;continue;}
     assert.ok(!url.startsWith('/')&&!url.includes('file:'),`Nonportable local URL: ${url}`);
-    const p=resolve(dirname(file),url);
+    const p=resolve(dirname(file),url.split('?')[0]);
     assert.ok(!relative(docs,p).startsWith('..'),`Resource outside docs: ${p}`);
     await access(p);resources++;
   }
@@ -44,7 +44,7 @@ for(const [lang,folder] of [['ru','creator'],['en','en/creator']]){
   assert.match(html,/<h1>[^<]+<\/h1>/);
   for(const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
     if(url.startsWith('https://')||url.startsWith('#'))continue;
-    const p=resolve(dirname(file),url);await access(url.endsWith('/')?join(p,'index.html'):p);
+    const p=resolve(dirname(file),url.split('?')[0]);await access(url.endsWith('/')?join(p,'index.html'):p);
   }
 }
 console.log('Creator pages: RU/EN links and resources OK.');

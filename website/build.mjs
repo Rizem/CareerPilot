@@ -1,11 +1,17 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { ru, en, links } from './content.mjs';
 import { controls, agentPreview, ragMap, analyticsWidget, nextIcon } from './widgets.mjs';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const docs=join(root,'docs');
+const assetVersions=Object.fromEntries(await Promise.all(['site.css','site.js'].map(async name=>{
+ const bytes=await readFile(join(docs,'assets',name)), hash=createHash('sha256').update(bytes).digest('hex').slice(0,12), versioned=name.replace(/\.(css|js)$/,`-${hash}.$1`);
+ await writeFile(join(docs,'assets',versioned),bytes);return [name,versioned];
+})));
+const assetPath=(base,name)=>base+'assets/'+(assetVersions[name]||name);
 const site='https://rizem.github.io/Vocanaut/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
@@ -21,7 +27,7 @@ const num=i=>String(i+1).padStart(2,'0');
 function render(c){
  const isEn=c.lang==='en', base=isEn?'../':'./', canonical=isEn?site+'en/':site;
  const social=site+'assets/'+(isEn?'social-preview.png':'social-preview-ru.png');
- const asset=n=>base+'assets/'+n;
+ const asset=n=>assetPath(base,n);
  const h=c.hero, p=c.product, m=c.mission, k=c.knowledge, w=c.workflow, a=c.architecture;
  const galleryScreens=[p.screens.find(s=>s.id==='analytics'),{id:'agent',title:isEn?'AI agent & knowledge':'AI-агент и знания',description:isEn?'Explore how evidence supports career decisions.':'Посмотрите, как подтверждённые факты помогают принимать решения.',caption:isEn?'Illustrative agent workflow':'Иллюстрация работы агента',demo:true}];
  const byId=id=>a.nodes.find(n=>n.id===id);
@@ -76,7 +82,7 @@ function render(c){
 }
 
 function renderCreator(c){
- const en=c.lang==='en',base=en?'../../':'../',home=en?'../':'../',asset=n=>base+'assets/'+n, title=en?'About the creator':'О создателе Vocanaut',canonical=site+(en?'en/':'')+'creator/';
+ const en=c.lang==='en',base=en?'../../':'../',home=en?'../':'../',asset=n=>assetPath(base,n), title=en?'About the creator':'О создателе Vocanaut',canonical=site+(en?'en/':'')+'creator/';
  return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080B10"><title>${title} — Vocanaut</title><meta name="description" content="${esc(c.creator.body)}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ru" href="${site}creator/"><link rel="alternate" hreflang="en" href="${site}en/creator/"><link rel="icon" href="${asset('favicon.ico')}"><link rel="stylesheet" href="${asset('site.css')}"></head><body class="creator-page"><a class="skip-link" href="#main">${esc(c.skip)}</a><header class="site-header"><div class="nav-shell wrap"><a class="wordmark" href="${home}"><img src="${asset('icon-128.png')}" width="38" height="38" alt="">Vocanaut</a><div class="nav-actions"><div class="language-switch" aria-label="${en?'Language':'Язык'}"><a href="${en?'../../creator/':'./'}" lang="ru" hreflang="ru" ${en?'':'aria-current="page"'}>RU</a><a href="${en?'./':'../en/creator/'}" lang="en" hreflang="en" ${en?'aria-current="page"':''}>EN</a></div>${link(home,en?'Product':'К продукту','nav-download','')}</div></div></header><main id="main"><section class="section wrap creator-section"><div class="creator-layout"><div class="creator-mark" aria-hidden="true"><div class="creator-ring"></div><img src="${asset('icon-512.png')}" alt="" width="180" height="180"></div><div>${index(title.toUpperCase())}<h1>${esc(c.creator.name)}</h1><div class="creator-role">${esc(c.creator.role)}</div><p class="section-copy">${esc(c.creator.body)}</p><p class="contribution">${esc(c.creator.contribution)}</p><div class="skills-line">${c.creator.skills.map(esc).join('<i aria-hidden="true"></i>')}</div><div class="creator-actions">${link(links.creator,c.authorLink,'button secondary')}${link(links.case,c.case.cta,'button secondary')}</div></div></div></section><section class="section wrap creator-work"><h2>${en?'From idea to system':'От идеи к системе'}</h2><div class="case-steps">${c.case.phases.map((p,i)=>`<article><span>${num(i)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></article>`).join('')}</div></section></main><footer class="footer"><div class="wrap footer-inner"><a class="wordmark footer-mark" href="${home}"><img src="${asset('icon-32.png')}" width="25" height="25" alt="">Vocanaut</a><p>${link(home,en?'Return to the product':'Вернуться к продукту','footer-author','')}</p></div></footer></body></html>\n`;
 }
 
