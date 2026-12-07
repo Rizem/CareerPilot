@@ -155,9 +155,10 @@
     const obs = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting)), { threshold: 0.12 });
     all('.ambient-section').forEach(el => obs.observe(el));
     const navLinks = all('#nav a');
-    const sections = navLinks.map(a => document.querySelector(a.hash)).filter(Boolean);
+    const sections = all('main>section');
+    const navGroup = section => section.id === 'hero' ? '' : section.id === 'product' || section.classList.contains('vision-section') ? '#product' : ['mission','knowledge','analytics','workflow'].includes(section.id) || section.classList.contains('autonomy-section') ? '#mission' : ['architecture','decisions','privacy'].includes(section.id) ? '#architecture' : '#case';
     const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) navLinks.forEach(a => { if (a.hash === `#${entry.target.id}`) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); });
+      entries.forEach(entry => { if (entry.isIntersecting) navLinks.forEach(a => { if (a.hash === navGroup(entry.target)) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); });
     }, { rootMargin: '-20% 0px -62% 0px' });
     sections.forEach(el => navObserver.observe(el));
   }
