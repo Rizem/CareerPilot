@@ -79,3 +79,25 @@
 [data-flow="request"]{--flow-color:#70d5f4}[data-flow="data"]{--flow-color:#75e0b9}[data-flow="model"]{--flow-color:#b6a0ff}
 .architecture-routes path[data-edge].route{stroke:var(--flow-color);stroke-width:1.85;filter:drop-shadow(0 0 2.5px var(--flow-color))}.architecture-routes .route-packet{filter:drop-shadow(0 0 3px var(--flow-color))}.arch-map[data-route-mode="overview"] .architecture-routes path[data-edge].blocked{opacity:.55}
 @media(max-width:560px){.map-meta{margin:0 0 10px}.map-legend{display:none}}
+
+/* Flight Path shares the same graphite-blue palette as Mission Control. */
+.flight{background:radial-gradient(ellipse at 45% 10%,#1a344b32,transparent 62%),linear-gradient(180deg,#0a1018,#0b131e)}
+.flight .chapter,.flight .return-path{color:var(--cyan)}
+.flight .route-line path{stroke:#73ddf4;filter:drop-shadow(0 0 5px #73ddf450)}
+.flight .flight-route .route-return{stroke:#ad9afa;opacity:.48;filter:none}
+.flight .flight-stop{color:#aebfd3}
+.flight .flight-stop span{border-color:#45647e;background:#152638;color:#a4d8f4;box-shadow:0 0 14px #73ddf412}
+.flight .flight-stop[aria-pressed=true] span{background:#84dff3;color:#102c40;box-shadow:0 0 0 7px #73ddf41a,0 0 22px #73ddf43d}
+.flight .flight-stop[aria-pressed=true] strong{color:#e5efff}
+.flight .flight-detail{border-color:#2b3e53;color:#bac9db}.flight .flight-detail>strong{color:#d8e6f8}
+.flight .bi{background:#111c2a;border-color:#34495e}
+.flight .bi-header{background:#101b29;border-color:#2b3e52}
+.flight .bi-main{border-color:#2e4054}
+.flight .big-metric>span:first-child{color:#8be0f5}
+.flight .periods button[aria-pressed=true],.flight .chart-points button[aria-pressed=true]{background:#244057;border-color:#6bbedb;color:#e6f5ff}
+.flight .chart-points button:not([aria-pressed=true]){color:#9db0c8}
+.flight .chart svg .selected-guide{stroke:#83bbee}.flight .chart svg .selected-ring{stroke:#ceebff;filter:drop-shadow(0 0 4px #73ddf4)}
+.flight .funnel button{background:#152436;border-color:#2c4157}.flight .funnel button b{color:#dce8f9}
+.flight .funnel button[aria-pressed=true]{border-color:#69b6d5;background:#20394e}
+.flight .funnel button i{background:#293c52}.flight .funnel button i u{background:linear-gradient(90deg,#587ec9,#73ddf4)}
+.flight .bi-insight{border-color:#34485d;background:#18293c;color:#c6d7ed}
