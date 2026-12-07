@@ -2,13 +2,13 @@
 
 [Русский](README.ru.md) · [Product website](https://rizem.github.io/Vocanaut/) · [Releases](https://github.com/Rizem/Vocanaut/releases) · [Documentation](docs/architecture.md)
 
-**Your career. Intelligent by design.**
+**Your career. Your orbit.**
 
 AI-powered career management and automation platform for Windows 11.
 
 Current product version: 3.10.12.
 
-![Vocanaut](docs/assets/brand.svg)
+![Vocanaut — product introduction](docs/assets/social-preview.png)
 
 ![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-107c10) ![Source available](https://img.shields.io/badge/Source-Available-238b75) ![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-238b75)
 

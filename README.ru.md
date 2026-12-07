@@ -2,11 +2,11 @@
 
 [English](README.md) · [Сайт продукта](https://rizem.github.io/Vocanaut/) · [Релизы](https://github.com/Rizem/Vocanaut/releases) · [Документация](docs/architecture.md)
 
-**Интеллектуальная платформа управления карьерой.**
+**Твоя карьера. Твоя траектория.**
 
 Версия продукта: 3.10.12.
 
-![Vocanaut](docs/assets/brand.svg)
+![Vocanaut — презентация продукта](docs/assets/social-preview-ru.png)
 
 Vocanaut объединяет интеллектуальных агентов, персональную базу знаний, языковые модели, управление карьерными сценариями и аналитические инструменты в нативном приложении Windows 11.
 
