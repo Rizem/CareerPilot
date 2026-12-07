@@ -104,7 +104,7 @@
 
 /* Let the final orbital accent breathe beyond the content column; fade the halo into the page. */
 .finale{overflow:visible;background:none}
-.finale::before{content:'';position:absolute;inset:-24px auto -24px -100px;width:min(720px,100vw);background:radial-gradient(ellipse at 28% 52%,#392a6545 0%,#1a284636 31%,transparent 68%);pointer-events:none;z-index:-2}
+.finale::before{content:'';position:absolute;inset:-24px auto -24px -100px;width:min(720px,100vw);background:radial-gradient(ellipse at 28% 52%,#392a6545 0%,#1a284636 31%,transparent 68%);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 70%,transparent);pointer-events:none;z-index:-2}
 .finale .signature-orbit{inset:50% auto auto -67px;width:300px;height:204px;transform:translateY(-50%);opacity:.58;mask-image:radial-gradient(ellipse at center,#000 45%,#000 60%,transparent 100%)}
 @media(max-width:800px){.finale .signature-orbit{left:-59px;width:210px;height:143px}.finale::before{left:-60px;width:min(500px,100vw)}}
 @media(max-width:560px){.finale .signature-orbit{top:48px;left:-52px;width:170px;height:116px;opacity:.45}.finale::before{left:-35px;top:-12px;bottom:0}}
