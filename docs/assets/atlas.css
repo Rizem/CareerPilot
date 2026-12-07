@@ -76,6 +76,6 @@
 /* All system flows, with a distinct visual language for each route family. */
 .map-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;margin:-5px 0 14px}.map-meta .map-route-summary{margin:0}
 .map-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.map-legend-item{display:inline-flex;align-items:center;gap:7px;color:#a7b9cd;font-size:11px;white-space:nowrap}.map-legend-item i{display:inline-block;width:19px;height:2px;border-radius:2px;background:var(--flow-color);box-shadow:0 0 6px var(--flow-color)}
-[data-flow="request"]{--flow-color:#70d5f4}[data-flow="data"]{--flow-color:#75e0b9}[data-flow="model"]{--flow-color:#ffaf67}
+[data-flow="request"]{--flow-color:#70d5f4}[data-flow="data"]{--flow-color:#75e0b9}[data-flow="model"]{--flow-color:#b6a0ff}
 .architecture-routes path[data-edge].route{stroke:var(--flow-color);stroke-width:1.85;filter:drop-shadow(0 0 2.5px var(--flow-color))}.architecture-routes .route-packet{filter:drop-shadow(0 0 3px var(--flow-color))}.arch-map[data-route-mode="overview"] .architecture-routes path[data-edge].blocked{opacity:.55}
 @media(max-width:560px){.map-meta{margin:0 0 10px}.map-legend{display:none}}
