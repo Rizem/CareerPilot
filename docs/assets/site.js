@@ -59,28 +59,63 @@
     prev?.addEventListener('click',()=>select(-1));next?.addEventListener('click',()=>select(1));
     buttons.forEach((button,i)=>button.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const target=buttons[(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];target.click();target.focus();}}));
   }
-  mission.forEach((button, i) => button.addEventListener('click', () => {
+  const missionRun=document.querySelector('[data-mission-run]'),missionStop=document.querySelector('[data-mission-stop]'),missionReset=document.querySelector('[data-mission-reset]'),missionStatus=$('mission-status'),missionConsole=document.querySelector('.mission-console');
+  let missionIndex=0,missionTimer=null,missionRunning=false;
+  function setMissionStatus(status){
+    if(!missionStatus)return;
+    missionStatus.lastChild.textContent=data.missionText[status];
+    missionStatus.dataset.status=status;
+    missionConsole.classList.toggle('simulation-running',status==='running');
+    missionRun.disabled=status==='running';missionStop.disabled=status!=='running';
+  }
+  function selectMission(i,complete=false){
     const step = data.mission[i]; if (!step) return;
+    missionIndex=i;
     $('step-count').textContent = `${number(i)} / ${String(data.mission.length).padStart(2, '0')}`;
     $('step-title').textContent = step.title; $('step-input').textContent = step.input;
     $('step-action').textContent = step.action; $('step-result').textContent = step.output;
     document.querySelector('.flow-track span').style.width = `${(i + 1) / data.mission.length * 100}%`;
-    pressed(mission, button);
-  }));
+    pressed(mission, mission[i]);
+    mission.forEach((button,j)=>button.classList.toggle('stage-completed',j<i||complete));
+    all('[data-log]').forEach((log,j)=>{log.classList.toggle('log-done',j<i||complete);log.classList.toggle('log-current',j===i&&!complete);});
+    if(!root.classList.contains('motion-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){$('step-result')?.animate([{opacity:.3,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});}
+  }
+  function stopMission(status='paused'){
+    clearTimeout(missionTimer);missionTimer=null;missionRunning=false;setMissionStatus(status);
+  }
+  function runMission(){
+    stopMission('ready');missionRunning=true;setMissionStatus('running');selectMission(0);
+    const advance=()=>{if(!missionRunning)return;if(missionIndex>=data.mission.length-1){selectMission(missionIndex,true);stopMission('done');return;}selectMission(missionIndex+1);missionTimer=setTimeout(advance,1700);};
+    missionTimer=setTimeout(advance,1700);
+  }
+  mission.forEach((button,i)=>button.addEventListener('click',()=>{if(missionRunning)stopMission();selectMission(i);setMissionStatus('ready');}));
+  missionRun?.addEventListener('click',runMission);
+  missionStop?.addEventListener('click',()=>stopMission());
+  missionReset?.addEventListener('click',()=>{stopMission('ready');selectMission(0)});
+  all('.cinematic-hero .actions a[href="#mission"],.cinematic-final .actions a[href="#mission"]').forEach(anchor=>anchor.addEventListener('click',()=>runMission()));
+  selectMission(0);
   bindStageControls('mission',mission);
+  const autonomySlider=$('autonomy-slider'),autonomyButtons=all('[data-autonomy]');
+  function updateAutonomy(value){const i=Number(value), mode=data.autonomy?.[i];if(!mode)return;autonomySlider.value=i;autonomySlider.setAttribute('aria-valuetext',mode.name);$('autonomy-mode').textContent=mode.name;$('autonomy-description').textContent=mode.text;$('autonomy-features').replaceChildren(...mode.features.map(f=>{const span=document.createElement('span');span.textContent=f;return span}));pressed(autonomyButtons,autonomyButtons[i]);autonomySlider.style.setProperty('--autonomy-progress',`${i*50}%`);}
+  autonomySlider?.addEventListener('input',()=>updateAutonomy(autonomySlider.value));autonomyButtons.forEach((button,i)=>button.addEventListener('click',()=>updateAutonomy(i)));if(autonomySlider)updateAutonomy(autonomySlider.value);
   const knowledge = all('[data-knowledge]');
   knowledge.forEach((button, i) => button.addEventListener('click', () => {
     const n = data.knowledge[i]; if (!n) return;
-    $('knowledge-title').textContent = n.title; $('knowledge-copy').textContent = n.detail; pressed(knowledge, button);
+    $('knowledge-title').textContent = n.title; $('knowledge-copy').textContent = n.detail; pressed(knowledge, button);document.querySelector('.rag-main').dataset.focus=String(i);
   }));
+  document.querySelector('.rag-main').dataset.focus='2';
+  const periodButtons=all('[data-analytics-period]'),periodPanels=all('[data-period-panel]');
+  periodButtons.forEach(button=>button.addEventListener('click',()=>{pressed(periodButtons,button);periodPanels.forEach(panel=>panel.hidden=panel.dataset.periodPanel!==button.dataset.analyticsPeriod)}));
   const workflow = all('[data-workflow]');
   workflow.forEach((button, i) => button.addEventListener('click', () => {
     const w = data.workflow[i]; if (!w) return;
     $('workflow-number').textContent = `${number(i)} / ${String(data.workflow.length).padStart(2, '0')}`;
     $('workflow-title').textContent = w.name; $('workflow-copy').textContent = w.detail;
-    $('workflow-control').textContent = w.control; $('workflow-result').textContent = w.result; pressed(workflow, button);
+    $('workflow-control').textContent = w.control; $('workflow-result').textContent = w.result; pressed(workflow, button);document.querySelector('.workflow-rail').style.setProperty('--route-progress',`${i/(workflow.length-1)*100}%`);workflow.forEach((b,j)=>b.classList.toggle('stage-completed',j<i));
   }));
   bindStageControls('workflow',workflow);
+  const workflowSection=$('workflow'),workflowRail=document.querySelector('.workflow-rail');
+  if(workflowSection&&workflowRail){let ticking=false;const updateRoute=()=>{const box=workflowSection.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(innerHeight-box.top)/(box.height+Math.min(160,innerHeight*.2))));workflowRail.style.setProperty('--scroll-progress',`${progress*100}%`);ticking=false;};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateRoute);}},{passive:true});updateRoute();}
   const nodes = all('[data-node]');
   nodes.forEach(button => button.addEventListener('click', () => {
     const node = data.nodes.find(n => n.id === button.dataset.node); if (!node) return;
@@ -90,14 +125,14 @@
     document.querySelectorAll('.arch-layer').forEach(el=>el.classList.toggle('layer-selected',el===layer));
     document.querySelector('.architecture-map').classList.toggle('external-selected',node.id==='providers');
   }));
-  const trace=document.querySelector('[data-arch-trace]');
-  trace?.addEventListener('click',()=>{
-    const enabled=trace.getAttribute('aria-pressed')!=='true';
-    trace.setAttribute('aria-pressed',String(enabled));
-    document.querySelector('.architecture-map').classList.toggle('trace-active',enabled);
-    $('arch-trace-caption').hidden=!enabled;
-    nodes.forEach(node=>node.classList.toggle('route-node',enabled&&['desktop','api','agent','storage'].includes(node.dataset.node)));
-  });
+  const modes=all('[data-arch-mode]'),archMap=document.querySelector('.architecture-map');
+  modes.forEach(button=>button.addEventListener('click',()=>{
+    const mode=button.dataset.archMode,request=mode==='request',privacy=mode==='privacy';pressed(modes,button);
+    archMap.classList.toggle('trace-active',request);archMap.classList.toggle('privacy-active',privacy);$('arch-trace-caption').hidden=!request;$('arch-privacy-caption').hidden=!privacy;
+    $('arch-mode-caption').textContent=button.querySelector('small').textContent;
+    nodes.forEach(node=>{node.classList.toggle('route-node',request&&['desktop','api','agent','storage'].includes(node.dataset.node));node.classList.toggle('privacy-node',privacy&&['storage','privacy','providers'].includes(node.dataset.node));});
+    if(privacy)nodes.find(n=>n.dataset.node==='privacy')?.click();else if(request)nodes.find(n=>n.dataset.node==='agent')?.click();else nodes.find(n=>n.dataset.node==='desktop')?.click();
+  }));
 
   // Motion is optional, paused offscreen and when the document is hidden.
   const motion = all('[data-motion-toggle]');
@@ -107,12 +142,15 @@
   function updateMotion() {
     const disable = paused || reduced.matches;
     root.classList.toggle('motion-paused', disable);
+    if(disable){document.querySelector('.hero-stage')?.style.setProperty('--hero-x','0px');document.querySelector('.hero-stage')?.style.setProperty('--hero-y','0px');}
     motion.forEach(button => { button.setAttribute('aria-pressed', String(disable)); button.textContent = reduced.matches ? data.motionReduced : paused ? data.motionResume : data.motionPause; button.disabled = reduced.matches; });
   }
   motion.forEach(button => button.addEventListener('click', () => { paused = !paused; try { localStorage.setItem('vocanaut-motion-paused', String(paused)); } catch {} updateMotion(); }));
   reduced.addEventListener('change', updateMotion);
   updateMotion();
-  document.addEventListener('visibilitychange', () => root.classList.toggle('tab-hidden', document.hidden));
+  const hero=document.querySelector('.cinematic-hero'),heroStage=document.querySelector('.hero-stage');
+  if(hero&&heroStage&&matchMedia('(pointer:fine)').matches){let frame=0;hero.addEventListener('pointermove',event=>{if(paused||reduced.matches)return;cancelAnimationFrame(frame);const bounds=hero.getBoundingClientRect();const x=((event.clientX-bounds.left)/bounds.width-.5)*18,y=((event.clientY-bounds.top)/bounds.height-.5)*12;frame=requestAnimationFrame(()=>{heroStage.style.setProperty('--hero-x',`${x}px`);heroStage.style.setProperty('--hero-y',`${y}px`);});});hero.addEventListener('pointerleave',()=>{heroStage.style.setProperty('--hero-x','0px');heroStage.style.setProperty('--hero-y','0px');});}
+  document.addEventListener('visibilitychange', () => {root.classList.toggle('tab-hidden', document.hidden);if(document.hidden&&missionRunning)stopMission();});
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting)), { threshold: 0.12 });
     all('.ambient-section').forEach(el => obs.observe(el));
