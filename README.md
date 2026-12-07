@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/Rizem/Vocanaut/releases/latest"><img src="https://img.shields.io/github/v/release/Rizem/Vocanaut?label=Версия&color=586bf0" alt="Версия"></a>
   <img src="https://img.shields.io/badge/Платформа-Windows%2011-2188d1" alt="Windows 11">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Лицензия-PolyForm%20Noncommercial-168b78" alt="Некомерческая лицензия"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Лицензия-PolyForm%20Noncommercial-168b78" alt="Некоммерческая лицензия"></a>
   <a href="https://github.com/Rizem/Vocanaut/actions/workflows/ci.yml"><img src="https://github.com/Rizem/Vocanaut/actions/workflows/ci.yml/badge.svg" alt="Проверки сборки"></a>
 </p>
 
