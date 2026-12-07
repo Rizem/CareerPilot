@@ -16,3 +16,19 @@
 @media(min-width:1151px) and (max-width:1899px){.launch-copy h1{font-size:clamp(47px,4.62vw,66px)}}
 @media(min-width:1900px){.launch-grid{grid-template-columns:minmax(0,.40fr) minmax(0,.60fr)}.launch-copy h1{font-size:76px}.launch-media{margin-right:-25px}}@media(min-width:2600px){.launch-grid{grid-template-columns:minmax(0,.38fr) minmax(0,.62fr)}.launch-copy h1{font-size:88px}.launch-media{margin-right:-65px}.chart-points button{font-size:12px}}@media(max-width:1150px){.topbar nav{gap:12px}.launch-grid{grid-template-columns:minmax(0,.43fr) minmax(0,.57fr)}.launch-copy h1{font-size:clamp(36px,4.65vw,56px)}.rag-stage{grid-template-columns:minmax(0,1fr) minmax(170px,.8fr) minmax(0,1fr)}}@media(max-width:800px){.launch-grid{grid-template-columns:1fr}.launch-copy h1{font-size:clamp(40px,7.4vw,64px)}.topbar nav{gap:8px}.rag-stage{grid-template-columns:minmax(0,1fr) minmax(120px,.65fr) minmax(0,1fr)}.flight .scene-heading{display:block}.chart-points button{font-size:10px}.flight-stop:nth-child(n){margin-top:0}.route-line{height:90px}}@media(max-width:560px){.launch-copy h1{font-size:clamp(32px,8.4vw,46px)}.rag-stage{grid-template-columns:1fr}.map-layer{grid-template-columns:repeat(2,minmax(0,1fr))}.map-node{min-height:53px}.map-node strong{font-size:12px;overflow-wrap:break-word}.map-node small{font-size:10px;overflow-wrap:break-word}.route-line{height:75px}.chart-points button{font-size:9px;padding:2px;min-height:44px}.map-route-summary{font-size:11px;margin-bottom:10px}.flight-stop strong{font-size:10px}.funnel button{min-height:44px}.mode button{min-height:44px}.step strong{overflow-wrap:break-word}.map-inspector:target{outline:1px solid var(--cyan)}.launch-media figcaption .quiet{min-height:38px}.lab-controls .quiet{min-height:44px}}
 @media(max-width:560px){.map-node strong,.map-node small{grid-column:1;grid-row:auto}.front-orbit{inset:-16% -9% auto -12%;width:121%;height:132%;opacity:.55}.engineering .scene-heading h2{font-size:34px}.lab-fact span:last-child{font-size:13px}}
+
+/* Diagram routing corridors are deliberately larger than card gutters. */
+@media(min-width:561px){
+  .map-layers{column-gap:clamp(48px,7.6vw,144px)}
+  .map-layer{gap:23px}
+  .map-layer .map-node{min-height:82px}
+  .map-boundary{padding-bottom:29px}
+  .map-providers{margin-top:20px;padding-top:18px}
+  .map-providers>div{margin-top:43px;gap:27px}
+  .map-providers>.micro{display:inline-block;position:relative;background:#0d1723;padding-right:8px}
+  .architecture-routes path[data-edge]{stroke-width:1.35;opacity:.76;stroke-linecap:round;stroke-linejoin:round}
+  .arch-map:not([data-route-mode="overview"]) .architecture-routes path[data-edge]:not(.route){opacity:.24}
+  .architecture-routes path[data-edge].route{stroke-width:2;opacity:1;filter:drop-shadow(0 0 2.5px #73ddf4)}
+  .architecture-routes path[data-edge].blocked{stroke:#a57d47}
+}
+@media(min-width:561px) and (max-width:1150px){.arch-layout{grid-template-columns:1fr}.map-layers{column-gap:clamp(40px,7.4vw,86px)}.map-layer .map-node{min-height:74px}}
