@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { renderAtlas } from './atlas.mjs';
 import { ru, en, links } from './content.mjs';
 import { orbitFixture, orbitScreens, orbitGallery, missionArtifact, orbitRag, orbitArchitectureNodes, privacyDemo, proofRail } from './orbit.mjs';
 import { controls, agentPreview, ragMap, analyticsWidget, nextIcon } from './widgets.mjs';
@@ -9,7 +10,7 @@ import { playIcon, heroSignals, productLinks, visionDiagram, missionSimulator, d
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const docs=join(root,'docs');
-const assetVersions=Object.fromEntries(await Promise.all(['site.css','site.js','orbit.css','orbit.js'].map(async name=>{
+const assetVersions=Object.fromEntries(await Promise.all(['site.css','site.js','orbit.css','orbit.js','atlas.css','atlas.js'].map(async name=>{
  const bytes=await readFile(join(docs,'assets',name)), hash=createHash('sha256').update(bytes).digest('hex').slice(0,12), versioned=name.replace(/\.(css|js)$/,`-${hash}.$1`);
  await writeFile(join(docs,'assets',versioned),bytes);return [name,versioned];
 })));
@@ -92,8 +93,8 @@ function renderCreator(c){
 await mkdir(join(docs,'en'),{recursive:true});
 await mkdir(join(docs,'creator'),{recursive:true});
 await mkdir(join(docs,'en','creator'),{recursive:true});
-await writeFile(join(docs,'index.html'),render(ru),'utf8');
-await writeFile(join(docs,'en','index.html'),render(en),'utf8');
+await writeFile(join(docs,'index.html'),renderAtlas(ru,assetPath,site),'utf8');
+await writeFile(join(docs,'en','index.html'),renderAtlas(en,assetPath,site),'utf8');
 await writeFile(join(docs,'creator','index.html'),renderCreator(ru),'utf8');
 await writeFile(join(docs,'en','creator','index.html'),renderCreator(en),'utf8');
 await writeFile(join(docs,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${[['','en/'],['creator/','en/creator/']].flatMap(pair=>pair.map(url=>`<url><loc>${site+url}</loc><xhtml:link rel="alternate" hreflang="ru" href="${site+pair[0]}"/><xhtml:link rel="alternate" hreflang="en" href="${site+pair[1]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${site+pair[0]}"/></url>`)).join('')}</urlset>\n`,'utf8');

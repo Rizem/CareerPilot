@@ -15,7 +15,7 @@ export function ragMap(en){
 }
 
 // Deterministic synthetic fixture matching the public desktop sample; no real user data.
-function analyticsRows(){const groups=[[18,14,9,2,0],[16,11,6,2,1],[12,9,4,2,2],[10,7,3,1,1]];return groups.flatMap(([count,viewed,invited,interviews,offers],c)=>Array.from({length:count},(_,i)=>({age:i<offers?16+i*4+c:i<interviews?9+(i*7+c*3)%20:1+(i*7+c*3)%29,viewed:i<viewed,invited:i<invited,interview:i<interviews,offer:i<offers,rejected:i>=invited&&i<viewed&&i%3===0})));}
+export function analyticsRows(){const groups=[[18,14,9,2,0],[16,11,6,2,1],[12,9,4,2,2],[10,7,3,1,1]];return groups.flatMap(([count,viewed,invited,interviews,offers],c)=>Array.from({length:count},(_,i)=>({age:i<offers?16+i*4+c:i<interviews?9+(i*7+c*3)%20:1+(i*7+c*3)%29,viewed:i<viewed,invited:i<invited,interview:i<interviews,offer:i<offers,rejected:i>=invited&&i<viewed&&i%3===0})));}
 function analyticsPanel(en,days){
  const labels=en?['Applications','Views','Invitations','Employer responses','Interviews','Offers']:['Отклики','Просмотры','Приглашения','Ответ работодателя','Собеседования','Офферы'];
  const rows=analyticsRows().filter(r=>r.age<days),n=rows.length,count=key=>rows.filter(r=>r[key]).length,view=count('viewed'),invite=count('invited'),interview=count('interview'),offer=count('offer'),response=rows.filter(r=>r.invited||r.rejected).length;
