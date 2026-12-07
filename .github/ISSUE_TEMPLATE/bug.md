@@ -1,10 +1,13 @@
 ---
-name: Bug report
-about: Report a reproducible problem with Vocanaut
+name: Сообщить об ошибке
+about: Описать воспроизводимую проблему Vocanaut
 ---
-## Version and environment
-## Expected behavior
-## Actual behavior
-## Safe reproduction steps
+## Версия и окружение
 
-Do not include private data, tokens, account details or unredacted logs.
+## Ожидаемое поведение
+
+## Фактическое поведение
+
+## Безопасные шаги воспроизведения
+
+Не прикладывайте персональные данные, токены, сведения аккаунтов или необезличенные журналы.

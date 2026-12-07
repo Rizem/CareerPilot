@@ -1,19 +1,17 @@
-# Changelog
+# История изменений
 
 ## 3.10.12 — Vocanaut
 
-- Unified product branding, installer and executable names, public documentation, website, and portfolio.
-- Updated local API identity to avoid connecting to incompatible older application instances.
-- Existing local database and configuration can be retained when upgrading.
+- Единый бренд продукта, команды запуска, имена исполняемых файлов, дистрибутивы, документация, сайт и портфолио.
+- Обновлена идентификация локального API для защиты от подключения к несовместимому ядру прежней версии.
+- Существующие локальная база и конфигурация могут быть сохранены при обновлении.
 
-## 3.10.11 — public release candidate
+## 3.10.11 — первый публичный кандидат
 
-Version follows the existing Windows assembly and verified local release manifest. This is the first prepared public source distribution.
+- Нативный WPF-интерфейс и локальное ядро FastAPI.
+- Извлечение профессиональных знаний, вопросы, оценка вакансий и пакетная подготовка черновиков.
+- Локальные и совместимые облачные провайдеры, отдельные разрешения на обработку данных и MCP.
+- Карьерная аналитика и локальная история.
+- Подготовка публичной версии: пользовательские настройки вместо персональных параметров автора и привязки к сборочному компьютеру.
 
-- WPF desktop and local FastAPI career workspace.
-- Knowledge retrieval, questions, vacancy assessment, review-gated drafts and batch preparation.
-- Local and compatible model configuration; explicit cloud and MCP data controls.
-- Career analytics and local history.
-- Publication preparation removes owner-specific defaults and embedded build-machine path, replacing private configuration with user-controlled settings.
-
-Earlier private local iterations are not reconstructed as a public Git history.
+Ранние закрытые локальные итерации не реконструируются в публичной истории Git.

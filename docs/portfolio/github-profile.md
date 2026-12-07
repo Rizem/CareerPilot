@@ -1,17 +1,17 @@
-# Alexander Inkin
+# Александр Инкин
 
-IT Management · Solution Architecture · AI Implementation · Business Process Automation
+Управление IT · Архитектура решений · Внедрение ИИ · Автоматизация процессов
 
-I design and develop practical digital products at the intersection of IT management, AI, integrations and business processes. My focus is defining the right problem, designing the solution architecture, managing delivery and improving measurable user workflows.
+Проектирую и развиваю цифровые продукты на пересечении управления IT, искусственного интеллекта, интеграций и бизнес-процессов. Мой фокус — превращение бизнес-задач в архитектуру решения, организация реализации и улучшение рабочих сценариев.
 
-## Featured project — Vocanaut
+## Vocanaut
 
-An AI-powered career management platform for Windows, combining an evidence-grounded agent, personal knowledge, language models, reviewable workflows and analytics.
+Локальная интеллектуальная карьерная платформа для Windows: ИИ-агент, персональная база знаний, языковые модели, управляемые процессы и аналитика.
 
-- [Product website](https://rizem.github.io/Vocanaut/)
-- [Source and license](https://github.com/Rizem/Vocanaut)
-- [Architecture](https://github.com/Rizem/Vocanaut/blob/main/docs/architecture.md)
-- [Product case](https://github.com/Rizem/Vocanaut/blob/main/docs/case-study.md)
-- [Windows releases](https://github.com/Rizem/Vocanaut/releases)
+- [Презентационный сайт](https://rizem.github.io/Vocanaut/)
+- [Исходный код и лицензия](https://github.com/Rizem/Vocanaut)
+- [Архитектура](https://github.com/Rizem/Vocanaut/blob/main/docs/architecture.md)
+- [Инженерный кейс](https://github.com/Rizem/Vocanaut/blob/main/docs/case-study.md)
+- [Релизы для Windows](https://github.com/Rizem/Vocanaut/releases)
 
-Core interests: IT management, AI implementation, solution architecture, system integration, business analysis, product development and AI-assisted development.
+Основные направления: управление IT и проектами, внедрение ИИ, системная архитектура, интеграции, бизнес-анализ, продуктовое развитие и автоматизация.

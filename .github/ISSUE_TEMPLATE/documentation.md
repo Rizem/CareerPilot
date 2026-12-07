@@ -1,7 +1,9 @@
 ---
-name: Documentation improvement
-about: Report missing or inaccurate documentation
+name: Улучшить документацию
+about: Сообщить о неточностях или отсутствующих сведениях
 ---
-## Page
-## Current problem
-## Suggested improvement
+## Страница
+
+## Проблема
+
+## Предлагаемое исправление

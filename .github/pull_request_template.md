@@ -1,8 +1,9 @@
-## Summary
+## Содержание изменений
 
-## Validation
+## Проверка
 
-- [ ] Tests run and results documented
-- [ ] No private data or credentials included
-- [ ] Privacy and external-action boundaries preserved
-- [ ] Contribution licensing discussed with maintainer
+- [ ] Тесты и результаты проверки описаны
+- [ ] Персональные данные и секреты отсутствуют
+- [ ] Границы конфиденциальности и внешних действий сохранены
+- [ ] Документация и ссылки актуальны
+- [ ] Условия участия согласованы с автором проекта

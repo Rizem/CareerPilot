@@ -1,16 +1,16 @@
 # Vocanaut 3.10.12
 
-First release under the Vocanaut brand. Renamed desktop, backend, installers, release packages and portfolio; existing local career data remains compatible.
+Первый релиз под брендом Vocanaut. Обновлены имена приложения, ядра, команд установки и комплектов поставки, документация и портфолио. Существующие локальные карьерные данные сохраняют совместимость.
 
-- Evidence-grounded AI agent, career knowledge and resume versioning.
-- Explicit vacancy imports, local assessment and reviewable application drafts.
-- Career analytics and configurable local/compatible model providers.
-- Privacy controls, local MCP and Windows-native design.
+- ИИ-агент с проверяемыми основаниями, персональная база знаний и версии резюме.
+- Явный импорт вакансий, локальная оценка и проверяемые черновики.
+- Карьерная аналитика, локальные и совместимые провайдеры моделей.
+- Управление конфиденциальностью, локальный MCP и нативный интерфейс Windows.
 
-## Installation
+## Установка
 
-Download the Windows x64 ZIP and its SHA-256 file, verify the checksum and extract to a permanent writable directory. Install uv and .NET 10 Desktop Runtime, then run Install_Vocanaut.cmd followed by Launch_Vocanaut.cmd.
+Скачайте ZIP Windows x64 и файл SHA-256, проверьте сумму и распакуйте в постоянный каталог с правом записи. Установите uv и .NET 10 Desktop Runtime, затем выполните `Install_Vocanaut.cmd` и `Launch_Vocanaut.cmd`.
 
-This is a framework-dependent portable distribution with dependency bootstrap. It is not an MSI or a digitally signed EXE distribution. See the [installation guide](https://github.com/Rizem/Vocanaut/blob/main/docs/installation.md).
+Это переносимая поставка с внешней средой выполнения и установкой зависимостей, не подписанный MSI или EXE-установщик. См. [руководство](https://github.com/Rizem/Vocanaut/blob/main/docs/installation.md).
 
-License: PolyForm Noncommercial 1.0.0 (Source Available).
+Лицензия: PolyForm Noncommercial 1.0.0 (исходный код доступен).

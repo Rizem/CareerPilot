@@ -1,7 +1,9 @@
 ---
-name: Feature request
-about: Propose a product improvement
+name: Предложить возможность
+about: Предложить улучшение продукта
 ---
-## User problem
-## Proposed outcome
-## Tradeoffs and alternatives
+## Пользовательская проблема
+
+## Желаемый результат
+
+## Компромиссы и альтернативы

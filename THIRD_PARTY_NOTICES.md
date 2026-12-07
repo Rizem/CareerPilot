@@ -1,19 +1,19 @@
-# Third-party notices
+# Сторонние компоненты и уведомления
 
-Vocanaut's source is separately licensed under PolyForm Noncommercial. The following independently licensed components are referenced by the build and dependency manifests. No rights over those components are claimed by Vocanaut.
+Код Vocanaut лицензируется отдельно по PolyForm Noncommercial. Компоненты ниже имеют собственные лицензии; Vocanaut не заявляет права на них.
 
-| Component | License family (installed Python distribution metadata where applicable) |
+| Компоненты | Семейство лицензий по метаданным дистрибутивов |
 |---|---|
 | FastAPI, Pydantic, Pydantic Settings, SQLAlchemy, Alembic, APScheduler | MIT |
 | MCP Python SDK, PyJWT, Pytest, Ruff, mypy | MIT |
-| Uvicorn, HTTPX, pypdf, ReportLab | BSD family |
+| Uvicorn, HTTPX, pypdf, ReportLab | BSD |
 | python-docx | MIT |
 | python-multipart, tzdata | Apache-2.0 |
 | Cryptography | Apache-2.0 OR BSD-3-Clause |
-| .NET / WPF | MIT; Microsoft runtime redistribution terms also apply |
-| React, React DOM, Radix UI, TanStack Query, Vite, TypeScript | MIT or Apache-2.0 as specified upstream |
-| SQLite | Public domain; Python binary packaging has separate terms |
+| .NET / WPF | MIT; также действуют условия распространения среды Microsoft |
+| React, React DOM, Radix UI, TanStack Query, Vite, TypeScript | MIT или Apache-2.0 по условиям соответствующего проекта |
+| SQLite | Общественное достояние; для упаковки Python действуют отдельные условия |
 
-The Python dependency graph is pinned in backend/uv.lock; npm manifests describe the optional web build. Install packages from their original distribution channels, which carry their upstream metadata and license notices. .NET and Python runtimes are prerequisites, not bundled in this release candidate. The application icon is based on the project's existing vector artwork; system fonts are not redistributed. External trademarks belong to their owners.
+Граф зависимостей Python зафиксирован в `backend/uv.lock`, манифесты npm описывают дополнительную веб-сборку. Устанавливайте пакеты из оригинальных каналов распространения с их уведомлениями и условиями. Среды .NET и Python необходимы для запуска и не включены в переносимый пакет. Значок приложения основан на фирменной графике проекта; системные шрифты не распространяются. Внешние товарные знаки принадлежат их владельцам.
 
-Before bundling third-party binaries or assets into a new release, review their exact versions and accompanying license files, copy required notices into the distribution, and resolve any incompatible terms. This source dependency inventory is not a blanket relicensing of transitive code.
+Перед включением сторонних бинарных файлов или материалов в новый релиз проверьте точные версии и тексты лицензий, включите обязательные уведомления и разрешите несовместимости. Этот перечень не меняет лицензии транзитивных зависимостей.
