@@ -1,44 +1,47 @@
-# Installation and configuration
+# Установка и настройка
 
-## Requirements
+[← Документация](README.md) · [Последний релиз](https://github.com/Rizem/Vocanaut/releases/latest)
 
-- Windows 11 x64 and .NET 10 Desktop Runtime (SDK for source builds).
-- uv and Python 3.12; network access is needed for first dependency installation.
-- Optional: a local LLM provider such as Ollama, with a supported model chosen for the machine's available memory.
+## Для пользователя Windows
 
-## Source setup
+Требования: Windows 11 x64, .NET 10 Desktop Runtime, uv и Python 3.12. Для первичной установки зависимостей потребуется сеть. Локальная LLM (например, Ollama) — по желанию.
 
-Clone or extract the source into a writable, permanent directory. Keep the entire installation tree together.
+1. Скачайте ZIP-архив Windows x64 и сопровождающий файл SHA-256 из релиза.
+2. В PowerShell выполните `Get-FileHash -Algorithm SHA256 <путь-к-архиву>` и сравните результат с опубликованной суммой.
+3. Распакуйте весь архив в постоянную доступную для записи папку.
+4. Установите uv и .NET 10 Desktop Runtime из официальных источников.
+5. Запустите `Install_Vocanaut.cmd`, затем `Launch_Vocanaut.cmd`.
+6. Настройте профили, импортируйте факты и выберите модель в разделе интеграций.
 
-1. Install uv and .NET 10 Desktop SDK from the official vendors.
-2. From backend execute `uv sync --locked --python 3.12`.
-3. From the root run `Build_Desktop.cmd`. The build includes tests and a desktop self-test before activation.
-4. Launch via `Start_Vocanaut_Agent.cmd`.
-5. Configure profiles, import your own facts and set up a model provider from Integrations.
+Дистрибутив переносимый, с установкой зависимостей; не MSI и не подписанный EXE-установщик. Не запускайте один EXE отдельно от остальных файлов.
 
-Without a model, rule-based matching and local data management remain available; some generated outputs require a configured and working model.
+## Самостоятельная сборка
 
-## Configuration
+1. Клонируйте или распакуйте исходники в постоянную папку.
+2. Установите uv и SDK .NET 10.
+3. В каталоге `backend` выполните `uv sync --locked --python 3.12`.
+4. В корне запустите `Build_Desktop.cmd` для проверенной сборки и активации.
+5. Запустите `Start_Vocanaut_Agent.cmd`.
 
-Copy .env.example to .env if you require settings beyond defaults. Keep it private. The desktop expects port 8768; leave the default unless you operate the local web core independently.
+Без модели доступны локальный каталог, правила сопоставления и управление данными; генерация требует работающей модели.
 
-| Setting | Description |
+## Настройка
+
+При необходимости скопируйте `.env.example` в `.env` и не публикуйте его. WPF использует порт 8768.
+
+| Настройка | Назначение |
 |---|---|
-| VOCANAUT_DATA_DIR | Writable local data directory for independently launched backend; the desktop uses installation data/ |
-| VOCANAUT_TIMEZONE | IANA timezone, default UTC |
-| VOCANAUT_PORT | Local API port, 8768 for desktop |
-| VOCANAUT_DRY_RUN | Keep enabled |
-| VOCANAUT_EXCLUDED_EMPLOYERS | Optional comma-separated names |
-| VOCANAUT_EXCLUDE_1C_SPECIALIZATION | Optional specialist-role exclusion |
+| VOCANAUT_DATA_DIR | Каталог данных отдельно запущенного ядра; WPF использует data/ внутри установки |
+| VOCANAUT_TIMEZONE | Часовой пояс IANA, по умолчанию UTC |
+| VOCANAUT_PORT | Локальный порт, 8768 для WPF |
+| VOCANAUT_DRY_RUN | Оставить включённым |
+| VOCANAUT_EXCLUDED_EMPLOYERS | Дополнительные исключаемые работодатели через запятую |
+| VOCANAUT_EXCLUDE_1C_SPECIALIZATION | Исключение специализированных ролей |
 
-The application uses its own UI for model endpoints, account setup and secrets. Review [privacy](../PRIVACY.md) before granting cloud data consent. Model availability depends on the chosen provider.
+Провайдеры, ключи и разрешения настраиваются через приложение. См. [конфиденциальность](../PRIVACY.md).
 
-## Release downloads
+## Обновление и удаление
 
-Use [GitHub Releases](https://github.com/Rizem/Vocanaut/releases) for verified assets when available. Verify provided SHA-256 hashes using `Get-FileHash -Algorithm SHA256`. A framework-dependent Windows binary requires the Desktop Runtime and its full installation directory, not just the EXE. Unsigned releases may trigger Windows SmartScreen; no signing status is implied.
+Перед обновлением сохраните резервную копию каталога данных. `Update_Vocanaut.cmd` выполняет локальную проверенную сборку и сохраняет предшествующий исполняемый файл. Возврат сборки не откатывает миграции базы автоматически.
 
-For the Windows x64 ZIP package, extract all files to a permanent writable directory, install the prerequisites, run Install_Vocanaut.cmd, and launch with Launch_Vocanaut.cmd. To uninstall, close the application and remove the extracted program directory only after backing up or relocating any data you want to keep. This is a portable package with dependency bootstrap, not a signed MSI installer.
-
-## Updating and removing
-
-The source updater performs a local validated desktop rebuild and retains the preceding executable. Use Update_Vocanaut.cmd and its rollback command if appropriate. Back up the data directory before installing a new version; executable rollback does not reverse database migrations. Close the program before moving or removing its files. Remove or retain the data directory deliberately, and revoke provider permissions separately.
+Для удаления остановите программу и локальное ядро, затем отдельно решите, сохранять ли каталог данных. Разрешения у сторонних провайдеров отзываются в их настройках.

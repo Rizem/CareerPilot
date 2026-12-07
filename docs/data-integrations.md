@@ -1,49 +1,84 @@
-# Data model and integration boundaries
+# Модель данных и интеграции
 
-SQLite stores application data; SQLAlchemy models live in backend/app/db and versioned Alembic migrations in backend/migrations. Tables are created and evolved on startup. Backups preserve local recovery. No private database or session is distributed.
+[← Документация](README.md) · [Архитектура](architecture.md)
+
+Приложение хранит данные в SQLite; модели описаны в [backend/app/db/](../backend/app/db/), миграции — в [backend/migrations/](../backend/migrations/). Ни база владельца, ни его сессии не входят в дистрибутив.
+
+## 1. Вакансии, профили и резюме
+
+Диаграммы показывают ключевые внешние ключи из исходного кода. Имена таблиц сохранены в оригинале; русские подписи объясняют их связи.
 
 ```mermaid
 erDiagram
-  VACANCIES ||--o{ VACANCY_SNAPSHOTS : versions
-  VACANCIES ||--o{ APPLICATIONS : relates
-  SEARCH_PROFILES ||--o{ VACANCY_EVALUATIONS : evaluates
-  VACANCIES ||--o{ VACANCY_EVALUATIONS : scored
-  RESUMES ||--o{ RESUME_VERSIONS : versions
-  CAREER_FACTS ||--o{ KNOWLEDGE_QUESTIONS : answers
-  VACANCIES ||--o{ AGENT_RUNS : assessed
-  APPLICATIONS ||--o{ COVER_LETTERS : drafts
+  vacancies ||--o{ vacancy_snapshots : "версии"
+  search_profiles ||--o{ search_runs : "запуски"
+  search_profiles ||--o{ vacancy_evaluations : "профиль"
+  vacancies ||--o{ vacancy_evaluations : "оценка"
+  resumes ||--o{ resume_versions : "версии"
+  resume_versions o|--o{ resume_versions : "родитель"
+  resumes ||--o{ resume_changes : "изменения"
+  resume_versions o|--o{ resume_changes : "базовая версия"
 ```
 
-This is a domain-level view; consult the SQLAlchemy models for exact optionality and fields.
+## 2. Отклики и коммуникации
 
-| Domain | Stored data |
+```mermaid
+erDiagram
+  accounts ||--o{ applications : "владелец"
+  vacancies ||--o{ applications : "вакансия"
+  resume_versions ||--o{ applications : "резюме"
+  search_profiles o|--o{ applications : "профиль"
+  applications ||--o{ cover_letters : "письма"
+  applications ||--o{ approvals : "проверки"
+  applications ||--o{ action_outbox : "очередь"
+  applications ||--o{ application_events : "события"
+  applications o|--o{ conversations : "переписка"
+  conversations ||--o{ messages : "сообщения"
+  applications o|--o{ style_revisions : "редактура"
+```
+
+Статусы и черновики существуют локально. Наличие очереди действий не означает включённую отправку внешних откликов.
+
+## 3. Профессиональные знания и агент
+
+```mermaid
+erDiagram
+  vacancies o|--o{ knowledge_questions : "контекст"
+  career_facts o|--o{ knowledge_questions : "ответ"
+  vacancies o|--o{ agent_runs : "анализ"
+  search_profiles o|--o{ agent_runs : "профиль"
+```
+
+Документы, факты и результаты агента имеют собственные модели; ссылки на основания также хранятся в JSON-полях, поэтому их нельзя изображать как несуществующие SQL-внешние ключи.
+
+| Область | Что хранится |
 |---|---|
-| Opportunities | Vacancy observations, snapshots, provenance, favorites and search results |
-| Search | Versioned profile configuration, evaluations, matching terms and salary evidence |
-| Knowledge | Documents, facts, confirmation and visibility, questions and agent runs |
-| Resumes | Resume families, version content, fact references and approval states |
-| Applications | Local draft status, letter versions, review, outcomes, action audit |
-| Communications | Locally recorded conversations, messages and draft history |
-| Operations | Local jobs, usage budgeting and audit records |
+| Возможности | Вакансии, снимки, источники, избранное |
+| Поиск | Профили, запуски, оценки, признаки релевантности |
+| Знания | Документы, подтверждение, видимость, вопросы, запуски агента |
+| Резюме | Семейства, версии, ссылки на факты, статусы проверки |
+| Отклики | Черновики, письма, согласование, события, история |
+| Коммуникации | Локально сохранённые диалоги и сообщения |
+| Операции | Задачи, бюджеты моделей, журнал действий |
 
-## Integration matrix
+## 4. Интеграции
 
-| Interface | Mechanism | Boundary |
+| Интерфейс | Механизм | Условия |
 |---|---|---|
-| Desktop and offline web | REST on 127.0.0.1:8768 | Local, Host/Origin policy and local client header |
-| Local model | OpenAI-compatible endpoint; Ollama/Qwen-specific structured output support | User configuration; no automatic account access |
-| Cloud model | OpenAI-compatible endpoint and a separate authorization implementation | Explicit configuration, consent, provenance checks and budget |
-| MCP | Local stdio tools | No external send; public facts only with an additional opt-in |
-| Career platforms | Explicit JSON/CSV observation import and existing read-only adapter | User-provided data and authorization; feature availability varies |
+| WPF и веб | REST, 127.0.0.1:8768 | Локальный доступ и проверка Host/Origin |
+| Локальная модель | OpenAI-совместимый провайдер, в том числе Ollama/Qwen | Настройка владельцем |
+| Облачная модель | Совместимый API и отдельный механизм авторизации | Согласие, происхождение и лимиты |
+| MCP | Локальный stdio-сервер | Закрытые сведения и внешние записи не передаются |
+| Карьерные площадки | Явный импорт JSON/CSV, адаптер разрешённого чтения | Доступность и разрешения зависят от источника |
 
-The project is independent of the services named above. Consult the current provider terms before connecting: [HH developer agreement](https://dev.hh.ru/admin/developer_agreement) and [OpenAI developer documentation](https://platform.openai.com/docs/overview). A successful authentication handshake alone does not guarantee an authorized capability. Do not use unsupported services or automate any action against platform restrictions.
+Подключение провайдера не гарантирует наличие всех его возможностей. Проект независим от упомянутых сервисов; их правила остаются применимыми.
 
-## API and lifecycle
+## 5. Контракты и жизненный цикл
 
-The FastAPI application defines the API in backend/app/api/v1/. Key domains include health/status, search, resumes, agent, applications, analytics, integrations, inbox and operations. The local OpenAPI document is available from the started service at /docs; endpoint names are defined by the source.
+REST API определяется в [backend/app/api/v1/](../backend/app/api/v1/). Ключевые области: здоровье ядра, поиск, резюме, агент, отклики, аналитика, интеграции, переписка, операции. Документация OpenAPI работающего сервиса доступна локально по адресу `http://127.0.0.1:8768/docs`.
 
-MCP is launched with Start_MCP.cmd after starting the local core. External submissions and employer messaging are explicitly excluded. Imports require preview/review where applicable; decisions and generated drafts are persisted for inspection.
+MCP запускается через `Start_MCP.cmd`. Он вызывает локальный REST и ограничивает возвращаемые данные. Подробности — в [исходном коде MCP](../backend/app/integrations/mcp/server.py).
 
-## Operational behavior
+## 6. Границы доступа
 
-Credentials are protected using DPAPI. Restrict the service to loopback; it is not a multi-tenant internet API. Malformed data, model errors and missing credentials should surface locally. A provider can deny a capability, or become unavailable. Avoid retrying actions blindly; review status and provider configuration.
+Секреты защищаются DPAPI; база не заявлена как зашифрованная. Не публикуйте локальное ядро в интернете. Ошибки провайдеров и недоступность моделей отражаются в приложении. Перед облачной обработкой проверьте [политику конфиденциальности](../PRIVACY.md).

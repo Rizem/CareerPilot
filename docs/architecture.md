@@ -1,96 +1,146 @@
-# System architecture
+# Системная архитектура Vocanaut
 
-Vocanaut is a local-first, single-user application. The system boundary is the Windows installation; the model provider and career platform are external, user-authorized systems.
+[← Документация](README.md) · [Модель данных](data-integrations.md) · [ИИ и RAG](ai-workflow.md)
 
-## System context
+Vocanaut — однопользовательское приложение с локальным ядром. Граница системы проходит по установленной на Windows рабочей среде; карьерные площадки и облачные модели — внешние системы, которые подключаются по разрешённым сценариям.
+
+## 1. Контекст системы
 
 ```mermaid
 flowchart TB
-  U["Job seeker"] --> CP["Vocanaut"]
-  CP --> L["Local LLM"]
-  CP -->|"Consent-gated requests"| C["Cloud LLM"]
-  U -->|"Review and external actions"| HH["Career platform"]
-  HH -->|"Selected observations"| U
+  U["Пользователь"] --> V["Vocanaut"]
+  U -->|Самостоятельное действие| HH["Карьерная площадка"]
+  HH -->|Выбранные сведения| U
+  V -->|Настроенный провайдер| L["Локальная модель"]
+  V -->|После проверки и согласия| C["Облачная модель"]
+  classDef product fill:#183a51,stroke:#62cfe7,color:#f1f8fc
+  classDef external fill:#2d244c,stroke:#ae96f1,color:#f6f2ff
+  class V product
+  class HH,C external
 ```
 
-## Containers and deployment
+Приложение получает выбранные пользователем сведения. Оно не обходит ограничения внешних площадок и не отправляет отклики от имени пользователя.
+
+## 2. Компоненты на компьютере
 
 ```mermaid
 flowchart TB
-  subgraph PC["Windows 11 workstation"]
-    W["WPF desktop"]
-    B["Browser workspace"]
-    M["Local MCP client"]
-    API["FastAPI service on loopback"]
-    DB[("SQLite")]
-    S["DPAPI secret store"]
-    W --> API
-    B --> API
-    M --> API
-    API --> DB
-    API --> S
+  subgraph PC["Рабочая станция Windows 11"]
+    direction TB
+    W["Нативный интерфейс WPF"] --> API["FastAPI: локальное ядро"]
+    B["Браузерный интерфейс"] --> API
+    M["Внешний MCP-клиент"] --> S["MCP-сервер stdio"]
+    S --> API
+    API --> DB[("SQLite")]
+    API --> SEC["Хранилище секретов DPAPI"]
   end
-  API -->|"Configured endpoint"| L["Local model"]
-  API -->|"Allowed context and consent"| C["Cloud provider"]
+  API --> L["Локальная LLM"]
+  API -->|Разрешённые данные| C["Облачный провайдер"]
+  classDef core fill:#183a51,stroke:#62cfe7,color:#f1f8fc
+  classDef storage fill:#153c36,stroke:#65cdb4,color:#ecfff9
+  class API,S core
+  class DB,SEC storage
 ```
 
-The native desktop discovers the installation root from its executable location, manages an owned local service if needed, and uses its local API. The web workspace is served from the backend. No remote server is needed for local functionality. The update manager builds, tests, fingerprints and activates immutable desktop releases and retains a recoverable predecessor.
+Ядро работает через loopback на порту 8768. WPF находит корень установки, при необходимости запускает локальный сервис и обращается к REST API. Браузерное рабочее пространство обслуживается тем же ядром. MCP-клиент взаимодействует с отдельным stdio-сервером, который вызывает локальное API. Внешний сервер для локальных функций не требуется.
 
-## Components
+## 3. Внутренняя структура ядра
 
-| Component | Source | Responsibility |
+```mermaid
+flowchart TD
+  API["REST API"] --> A["Агент и пакетная подготовка"]
+  API --> K["Знания и резюме"]
+  API --> V["Вакансии и поиск"]
+  API --> O["Отклики и история"]
+  API --> BI["Аналитика и операции"]
+  A --> K
+  A --> V
+  A --> GEN["Генерация и проверка писем"]
+  A --> PROVIDER["Адаптеры моделей"]
+  GEN --> O
+  K --> DB[("Локальная база")]
+  V --> DB
+  O --> DB
+  BI --> DB
+  A --> DB
+```
+
+| Компонент | Исходный код | Ответственность |
 |---|---|---|
-| Desktop | desktop/ | WPF screens, Fluent styling, client, local release validation |
-| Web | frontend/offline/ | Primary offline web UI |
-| REST | backend/app/api/v1/ | Validation and orchestration at boundaries |
-| Agent | services/agent.py, pilot.py | Questions, retrieval, assessment, shortlist and local batch workflow |
-| Writing | letter_generation.py, writing_style.py | Evidence-grounded generation, review and feedback |
-| Search | search.py, manual_hh.py | Profile scoring, observation imports and salary evidence |
-| Knowledge | resumes.py | Sources, facts, confirmation and resume versions |
-| Analytics | analytics.py | Provenance-aware outcomes and aggregates |
-| Storage | db/, migrations/ | SQLite, schema evolution and backups |
-| Provider adapters | integrations/ | Model, HH read paths, MCP |
+| Рабочий стол | [desktop/](../desktop/) | Экраны WPF, Fluent-стиль, REST-клиент, проверка установки |
+| Веб | [frontend/offline/](../frontend/offline/) | Локальное браузерное рабочее пространство |
+| REST | [backend/app/api/v1/](../backend/app/api/v1/) | Контракты, валидация и координация |
+| Агент | [agent.py](../backend/app/services/agent.py), [pilot.py](../backend/app/services/pilot.py) | Извлечение фактов, вопросы, оценка, пакетная подготовка |
+| Письма | [letter_generation.py](../backend/app/services/letter_generation.py), [writing_style.py](../backend/app/services/writing_style.py) | Генерация на основе фактов, редактура, правила стиля |
+| Поиск | [search.py](../backend/app/services/search.py), [manual_hh.py](../backend/app/services/manual_hh.py) | Импорт, профили, оценка и зарплатные ориентиры |
+| Знания | [resumes.py](../backend/app/services/resumes.py) | Документы, факты, подтверждение и версии резюме |
+| Аналитика | [analytics.py](../backend/app/services/analytics.py) | История, происхождение событий и агрегаты |
+| Хранение | [db/](../backend/app/db/), [migrations/](../backend/migrations/) | SQLite, миграции и резервное копирование |
+| Адаптеры | [integrations/](../backend/app/integrations/) | Модели, режимы чтения HH, MCP |
 
-## Agent task lifecycle
+## 4. Жизненный цикл агента
 
 ```mermaid
 sequenceDiagram
-  actor U as User
-  participant A as Agent
-  participant K as Knowledge store
-  participant L as Model
-  U->>A: Select vacancy and profile
-  A->>K: Retrieve confirmed evidence
-  K-->>A: Facts and provenance
-  A->>L: Structured assessment request
-  L-->>A: Assessment and evidence references
-  A->>A: Validate response and constraints
-  alt Missing evidence
-    A-->>U: Clarification questions
-    U->>K: Confirm new fact
-  else Sufficient evidence
-    A-->>U: Reviewable draft and rationale
+  actor U as Пользователь
+  participant A as Агент
+  participant K as База знаний
+  participant L as Модель
+  U->>A: Выбрать вакансию и профиль
+  A->>K: Извлечь подтверждённые факты
+  K-->>A: Факты и происхождение
+  A->>L: Запрос структурированной оценки
+  alt Модель недоступна или результат невалиден
+    L-->>A: Ошибка или непригодный ответ
+    A-->>U: Статус и ограничения результата
+  else Ответ получен
+    L-->>A: Оценка и ссылки на факты
+    A->>A: Проверить основания
+    alt Не хватает сведений
+      A-->>U: Уточняющие вопросы
+      U->>K: Подтвердить новый факт
+      U->>A: Повторить оценку
+    else Оснований достаточно
+      A-->>U: Материал и обоснование для проверки
+    end
   end
 ```
 
-Assessment is bounded orchestration, not autonomous browser control. Deterministic checks decide eligibility; model output is validated. A model failure cannot be treated as a successfully prepared letter.
+Правила определяют допустимость вакансии; результат модели валидируется. Ошибка модели не считается готовым письмом. Автоматическая обработка не означает автоматическую отправку внешнего отклика.
 
-## Knowledge retrieval and data flow
+## 5. Извлечение знаний
 
 ```mermaid
 flowchart TB
-  I["Imported document or user answer"] --> F["Candidate facts"]
-  F --> R{"Owner confirmation"}
-  R -->|Confirmed| K[("Career facts")]
-  R -->|Unconfirmed| Q["Review queue"]
-  K --> T["Lexical relevance retrieval"]
-  T --> P{"Visibility and provenance policy"}
-  P -->|Allowed| L["Structured model request"]
-  L --> V["Validate cited evidence"]
-  V --> O["Assessment or draft"]
+  I["Документ или ответ владельца"] --> F["Кандидаты в факты"]
+  F --> R{"Подтверждение"}
+  R -->|Да| K[("Карьерные факты")]
+  R -->|Нет| Q["Очередь проверки"]
+  K --> T["Лексический поиск"]
+  T --> P{"Видимость и происхождение"}
+  P -->|Разрешено| L["Запрос к модели"]
+  P -->|Нет| X["Не передавать данные"]
+  L --> V["Валидация ссылок на факты"]
+  V --> O["Оценка или черновик"]
   O --> Q
 ```
 
-Facts and sources are explicit. Retrieval uses relevance scoring and confirmed evidence; no embedding/vector index is claimed. The local model may use eligible local context, but cloud and MCP access have separate privacy policies. Review controls keep model suggestions separate from owner-confirmed facts.
+Извлечение основано на лексической релевантности, а не на векторном индексе. Локальная модель, облачная обработка и MCP имеют разные правила доступа. Предложения модели не заменяют подтверждение фактов владельцем.
 
-See [data and integrations](data-integrations.md) and [ADR catalogue](adr/README.md).
+## 6. Сборка и публикация
+
+```mermaid
+flowchart TD
+  S["Коммит исходников"] --> T["Проверки Python, веб и WPF"]
+  S --> P["Проверка истории на секреты"]
+  T --> Q{"Проверки пройдены?"}
+  P --> Q
+  Q -->|Нет| F["Исправление"]
+  Q -->|Да| B["Пакет Windows x64"]
+  B --> C["Проверка чистой установки"]
+  C --> R["Релиз и SHA-256"]
+```
+
+Публикация релиза инициируется отдельным явным условием CI. Локальный механизм сборки проверяет артефакт перед активацией и сохраняет предыдущую сборку.
+
+[Модель данных и интеграции](data-integrations.md) · [Решения и компромиссы](adr/README.md)
