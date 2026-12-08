@@ -1,6 +1,6 @@
 import { links } from './content.mjs';
 import { orbitFixture, orbitArchitectureNodes } from './orbit.mjs';
-import { analyticsRows } from './widgets.mjs';
+function analyticsRows(){const groups=[[18,14,9,2,0],[16,11,6,2,1],[12,9,4,2,2],[10,7,3,1,1]];return groups.flatMap(([count,viewed,invited,interviews,offers],c)=>Array.from({length:count},(_,i)=>({age:i<offers?16+i*4+c:i<interviews?9+(i*7+c*3)%20:1+(i*7+c*3)%29,viewed:i<viewed,invited:i<invited,interview:i<interviews,offer:i<offers,rejected:i>=invited&&i<viewed&&i%3===0})));}
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');

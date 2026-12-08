@@ -91,14 +91,9 @@ def create_app(settings: Settings | None = None, *, serve_ui: bool = True) -> Fa
     app.include_router(inbox_router)
     app.include_router(operations_router)
     app.include_router(agent_router)
-    dist = ROOT / "frontend" / "dist"
-    fallback = ROOT / "frontend" / "offline"
-    if serve_ui:
-        # The agent workspace is implemented in the dependency-free interface.
-        # Keep it primary until React feature parity is verified.
-        ui = fallback if (fallback / "index.html").is_file() else dist
-        if (ui / "index.html").is_file():
-            app.mount("/", StaticFiles(directory=ui, html=True), name="frontend")
+    ui = ROOT / "frontend" / "offline"
+    if serve_ui and (ui / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=ui, html=True), name="frontend")
     return app
 
 

@@ -3,8 +3,8 @@ const github = 'https://github.com/Rizem/Vocanaut';
 export const links = {
   github, releases: `${github}/releases`, architecture: `${github}/blob/main/docs/architecture.md`,
   data: `${github}/blob/main/docs/data-integrations.md`, case: `${github}/blob/main/docs/case-study.md`,
-  decisions: `${github}/blob/main/docs/adr/README.md`, installation: `${github}/blob/main/docs/installation.md`,
-  roadmap: `${github}/blob/main/ROADMAP.md`, privacy: `${github}/blob/main/PRIVACY.md`,
+  decisions: `${github}/blob/main/docs/architecture.md#архитектурные-решения`, installation: `${github}/blob/main/docs/installation.md`,
+  roadmap: `${github}/blob/main/CONTRIBUTING.md#план-развития`, privacy: `${github}/blob/main/PRIVACY.md`,
   security: `${github}/blob/main/SECURITY.md`, license: `${github}/blob/main/LICENSE`, creator: 'https://github.com/Rizem'
 };
 

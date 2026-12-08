@@ -3,7 +3,6 @@
 The source PNG/ICO files are not modified. Pillow is needed only to regenerate
 the checked-in image assets, not to build or serve the website.
 """
-from base64 import b64encode
 from pathlib import Path
 import math
 from PIL import Image, ImageDraw, ImageFont
@@ -11,15 +10,10 @@ from PIL import Image, ImageDraw, ImageFont
 assets = Path(__file__).resolve().parents[1] / 'docs' / 'assets'
 RESAMPLE = Image.Resampling.LANCZOS
 
-with Image.open(assets / 'analytics.png') as source:
-    # Authentic, labelled chart detail; no changes to the displayed values or UI.
-    source.crop((278,454,1440,848)).save(assets / 'analytics-detail.png', optimize=True)
-
-for stem in ('desktop', 'analytics', 'analytics-detail'):
-    with Image.open(assets / (stem + '.png')) as image:
-        image.convert('RGBA').save(assets / (stem + '.webp'), format='WEBP', lossless=True, method=6)
-        small = image.resize((780, round(image.height * 780 / image.width)), RESAMPLE)
-        small.save(assets / (stem + '-780.webp'), format='WEBP', lossless=True, method=6)
+with Image.open(assets / 'desktop.png') as image:
+    image.convert('RGBA').save(assets / 'desktop.webp', format='WEBP', lossless=True, method=6)
+    small = image.resize((780, round(image.height * 780 / image.width)), RESAMPLE)
+    small.save(assets / 'desktop-780.webp', format='WEBP', lossless=True, method=6)
 
 icon = Image.open(assets / 'icon-512.png').convert('RGBA')
 icon.resize((180, 180), RESAMPLE).save(assets / 'icon-180.png')
@@ -66,12 +60,3 @@ def make_social(lang):
 
 make_social('en')
 make_social('ru')
-
-# Keep old asset URLs valid, but use the original new mark and approved palette.
-icon_b64=b64encode((assets/'icon-128.png').read_bytes()).decode('ascii')
-(assets/'icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>Vocanaut</title><image width="128" height="128" href="data:image/png;base64,{icon_b64}"/></svg>\n',encoding='utf8')
-(assets/'brand.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title">
-<title id="title">Vocanaut — Your career. Your orbit.</title><defs><linearGradient id="bg"><stop stop-color="#0F141A"/><stop offset="1" stop-color="#182344"/></linearGradient><linearGradient id="orbit"><stop stop-color="#12D9F4"/><stop offset=".5" stop-color="#3446FF"/><stop offset="1" stop-color="#842EFF"/></linearGradient></defs>
-<rect width="1000" height="260" rx="24" fill="url(#bg)"/><ellipse cx="519" cy="171" rx="458" ry="70" transform="rotate(-7 519 171)" fill="none" stroke="url(#orbit)" stroke-opacity=".4"/>
-<image x="56" y="54" width="152" height="152" href="data:image/png;base64,{icon_b64}"/><text x="250" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="58" font-weight="700" fill="#F2F6FC">Vocanaut</text><text x="254" y="156" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#A9C5FF">Your career. Your orbit.</text><text x="254" y="198" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#9FAEBD">AI AGENT · KNOWLEDGE · AUTOMATION · ANALYTICS</text></svg>\n''',encoding='utf8')
-print('Generated lossless WebP derivatives, original-icon web variants and 1200x630 social preview.')
