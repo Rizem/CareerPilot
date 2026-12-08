@@ -33,14 +33,12 @@ def source_files(root: Path) -> list[Path]:
         ("desktop", {".cs", ".xaml", ".csproj", ".ico", ".png", ".svg", ".resx"}),
         ("backend/app", {".py"}),
         ("backend/migrations", {".py", ".mako"}),
-        ("frontend/src", {".ts", ".tsx", ".js", ".css", ".json", ".svg"}),
         ("frontend/offline", {".js", ".css", ".html", ".json"}),
     ):
         for p in (root / folder).rglob("*"):
             if p.is_file() and p.suffix.lower() in extensions and not {"bin", "obj", "__pycache__", "node_modules"} & set(p.relative_to(root / folder).parts):
                 files.add(p)
-    for name in ("backend/pyproject.toml", "backend/uv.lock", "backend/alembic.ini",
-                 "frontend/package.json", "frontend/package-lock.json", "frontend/index.html", "frontend/vite.config.ts"):
+    for name in ("backend/pyproject.toml", "backend/uv.lock", "backend/alembic.ini"):
         p = root / name
         if p.is_file():
             files.add(p)

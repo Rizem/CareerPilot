@@ -91,10 +91,10 @@ flowchart TD
 | Данные | SQLite / SQLAlchemy / Alembic |
 | ИИ | Локальные модели, OpenAI-совместимые провайдеры, RAG |
 | Интеграция | REST / MCP / APScheduler / DPAPI |
-| Веб | HTML / CSS / JavaScript; React / TypeScript |
+| Веб | HTML / CSS / JavaScript без внешних зависимостей |
 | Качество | Pytest / Ruff / mypy / GitHub Actions / самопроверка WPF |
 
-[Системная архитектура](docs/architecture.md) · [Данные и интеграции](docs/data-integrations.md) · [Архитектурные решения](docs/adr/README.md)
+[Системная архитектура](docs/architecture.md) · [Данные и интеграции](docs/data-integrations.md) · [Архитектурные решения](docs/architecture.md#архитектурные-решения)
 
 ## Установка
 

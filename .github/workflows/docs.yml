@@ -20,8 +20,9 @@ jobs:
       - name: Проверка документации и файлов сайта
         run: |
           node scripts/check_docs.mjs
+          node website/build.mjs
           node website/check.mjs
-          node website/prune-assets.mjs
+          git ls-files | wc -l
       - name: Установка средства рендера Mermaid
         run: npm install --prefix "$RUNNER_TEMP/vocanaut-mermaid" --no-audit --no-fund @mermaid-js/mermaid-cli@11.12.0
       - name: Рендер всех диаграмм документации

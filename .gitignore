@@ -15,12 +15,7 @@ data/
 *.log
 # Saved browser pages are not project code and may contain account data.
 *.html
-!frontend/index.html
 !frontend/offline/index.html
-!docs/index.html
-!docs/en/index.html
-!docs/creator/index.html
-!docs/en/creator/index.html
 *_files/
 *.zip
 *.exe

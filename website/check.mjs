@@ -3,7 +3,7 @@ import { readFile, access } from 'node:fs/promises';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const docs=resolve(dirname(fileURLToPath(import.meta.url)),'../docs');
+const docs=resolve(dirname(fileURLToPath(import.meta.url)),'dist');
 const pages=[['ru',join(docs,'index.html')],['en',join(docs,'en','index.html')]];
 const required=['hero','product','mission','knowledge','analytics','workflow','architecture','decisions','privacy','case','creator','download'];
 let resources=0, anchorCount=0;
@@ -22,7 +22,7 @@ for(const [lang,file] of pages){
     if(url.startsWith('#')){assert.ok(ids.includes(url.slice(1)),`Broken anchor ${url}`);anchorCount++;continue;}
     assert.ok(!url.startsWith('/')&&!url.includes('file:'),`Nonportable local URL: ${url}`);
     const p=resolve(dirname(file),url.split('?')[0]);
-    assert.ok(!relative(docs,p).startsWith('..'),`Resource outside docs: ${p}`);
+    assert.ok(!relative(docs,p).startsWith('..'),`Resource outside website/dist: ${p}`);
     await access(p);resources++;
   }
   for(const m of html.matchAll(/\bsrcset="([^"]+)"/g)){

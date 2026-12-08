@@ -31,19 +31,10 @@ jobs:
       - name: Синтаксис веб-интерфейса и сайта
         run: |
           node --check frontend/offline/app.js
-          node --check docs/assets/site.js
           node --check docs/assets/atlas.js
-          node --check docs/assets/orbit.js
+          node website/build.mjs
           node website/check.mjs
           node scripts/check_docs.mjs
-      - name: Дополнительный React-интерфейс
-        working-directory: frontend
-        run: |
-          npm install
-          npm run lint
-          npm run typecheck
-          npm test
-          npm run build
       - name: Сборка и самопроверка Windows
         run: |
           dotnet build desktop/Vocanaut.Desktop.csproj -c Release -p:DebugType=None -p:DebugSymbols=false

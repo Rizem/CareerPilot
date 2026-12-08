@@ -13,11 +13,11 @@ try {
     Invoke-Check 'backend tests' { & $pythonPath -m pytest }
     Invoke-Check 'backend compile' { & $pythonPath -m compileall -q app migrations }
 } finally { Pop-Location }
-Push-Location (Join-Path $projectRoot 'frontend')
+Push-Location $projectRoot
 try {
-    Invoke-Check 'frontend lint' { npm run lint }
-    Invoke-Check 'frontend typecheck' { npm run typecheck }
-    Invoke-Check 'frontend tests' { npm test }
-    Invoke-Check 'frontend build' { npm run build }
+    Invoke-Check 'Синтаксис веб-интерфейса' { node --check frontend/offline/app.js }
+    Invoke-Check 'Сборка сайта' { node website/build.mjs }
+    Invoke-Check 'Файлы сайта' { node website/check.mjs }
+    Invoke-Check 'Документация' { node scripts/check_docs.mjs }
 } finally { Pop-Location }
 if ($failures.Count -gt 0) { throw "Failed checks: $($failures -join ', ')" }
