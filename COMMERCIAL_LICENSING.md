@@ -1,7 +1,7 @@
-# Commercial licensing
+# Коммерческое лицензирование
 
-Vocanaut source and distributions are available under the [PolyForm Noncommercial License 1.0.0](LICENSE). The exact terms, including the permissions for specified noncommercial organizations, are in LICENSE.
+Исходный код и дистрибутивы Vocanaut предоставляются по [PolyForm Noncommercial License 1.0.0](LICENSE). Точные условия, включая разрешения для указанных некоммерческих организаций, приведены в оригинальном тексте LICENSE.
 
-Commercial rights not granted by this license are reserved. For a separate agreement covering commercial redistribution, paid services, enterprise use or incorporation into commercial products, contact the copyright holder Alexander Inkin through [GitHub](https://github.com/Rizem). No commercial edition or paid service is offered by this document.
+Коммерческие права, не предоставленные лицензией, сохраняются за правообладателем. Для отдельного соглашения о коммерческом распространении, платных услугах, корпоративном использовании или включении в коммерческий продукт обратитесь к правообладателю Александру Инкину через [GitHub](https://github.com/Rizem). Этот документ не предлагает коммерческую редакцию или платную услугу.
 
-Additional permission: individuals may use Vocanaut to manage their own job search, including seeking paid employment. This permission does not authorize running a recruitment service for others or commercial redistribution, and does not alter third-party terms.
+Дополнительное разрешение: физические лица могут использовать Vocanaut для собственного поиска работы, включая поиск оплачиваемой занятости. Это не разрешает оказывать услуги подбора персонала другим лицам или коммерческое распространение и не меняет условия сторонних компонентов.

@@ -1,7 +1,24 @@
-# Contributing
+# Участие в разработке
 
-Install Python 3.12 via uv, .NET 10 SDK and Node.js for the optional React workspace. Run `uv sync --locked --python 3.12` in backend. Run `python -m pytest`, `python -m ruff check app`, `python -m mypy app` in backend using its virtual environment. Check the offline web workspace with `node --check frontend/offline/app.js`. Build and run desktop self-tests before proposing desktop changes.
+## Рабочая среда и проверки
 
-Use small PRs, explain tradeoffs, add regression tests, and preserve provenance and explicit review boundaries. Never include real resumes, applicant data, secrets, local databases or private employer communication.
+Установите Python 3.12 через uv, SDK .NET 10 и Node.js для веб-интерфейса. В каталоге `backend` выполните:
 
-External contributions require a separate contributor permission agreement sufficient for maintaining the project and its possible dual licensing. Submitting a PR does not automatically transfer copyright. Agree terms with the maintainer before substantial contributions are accepted.
+```powershell
+uv sync --locked --python 3.12
+uv run --locked pytest -q
+uv run --locked ruff check app
+uv run --locked mypy app
+```
+
+Проверьте синтаксис автономного веб-интерфейса командой `node --check frontend/offline/app.js` из корня. Перед изменениями WPF собирайте приложение и запускайте самопроверку.
+
+## Правила изменений
+
+- Делайте небольшие, обоснованные Pull Request и добавляйте регрессионные тесты.
+- Сохраняйте источники сведений, явную проверку владельцем и ограничения внешних действий.
+- Не включайте настоящие резюме, персональные сведения, секреты, локальные базы и переписку работодателей.
+- Пишите публичную документацию на русском, сохраняя имена технологий, программных интерфейсов и команд.
+- При изменениях документации проверяйте ссылки и рендер Mermaid в GitHub.
+
+Внешние вклады требуют отдельного соглашения, достаточного для сопровождения проекта и возможного двойного лицензирования. Отправка PR не передаёт автоматически авторские права. Существенные изменения предварительно согласуйте с правообладателем.

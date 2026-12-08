@@ -1,7 +1,17 @@
-# Security policy
+# Политика безопасности
 
-Report security concerns privately to the maintainer [Alexander Inkin](https://github.com/Rizem) through GitHub's private vulnerability reporting if enabled. If it is unavailable, request a private disclosure channel without posting exploit details, tokens or personal records in public issues.
+## Сообщение о проблемах
 
-Only the latest verified public release is supported. Do not use public issues to expose credentials, session information, unpublished vulnerabilities or sensitive vacancy data. Include affected version, impact, environment and a safe description of the problem.
+Передавайте сведения о проблемах конфиденциально автору проекта [Александру Инкину](https://github.com/Rizem) через приватное сообщение об уязвимости GitHub, если этот механизм доступен. Если его нет, запросите закрытый канал связи без публикации деталей, ключей, персональных записей или чувствительных журналов в открытых Issues.
 
-Use the application on a trusted Windows account; do not expose the loopback API to the internet. Keep Python, .NET, the model provider and OS updated. Configure your own accounts and review cloud data consent.
+Поддерживается последняя проверенная публичная версия. В обращении укажите версию, влияние, окружение и безопасное описание проблемы.
+
+## Рекомендации
+
+- Используйте приложение на доверенной учётной записи Windows.
+- Не выставляйте локальный API в интернет.
+- Обновляйте ОС, Python, .NET и провайдеров моделей.
+- Настраивайте собственные учётные записи и внимательно проверяйте согласие на облачную обработку.
+- Не публикуйте пароли, токены, базы данных, историю и персональные факты.
+
+[Конфиденциальность](PRIVACY.md) · [Последний релиз](https://github.com/Rizem/Vocanaut/releases/latest)

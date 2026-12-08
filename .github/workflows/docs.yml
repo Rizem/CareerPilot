@@ -1,0 +1,34 @@
+name: Документация и диаграммы
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.md', 'scripts/check_docs.mjs', 'website/**', 'docs/**', '.github/workflows/docs.yml']
+  pull_request:
+    paths: ['**/*.md', 'scripts/check_docs.mjs', 'website/**', 'docs/**', '.github/workflows/docs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation:
+    name: Ссылки, сайт и Mermaid
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Проверка документации и файлов сайта
+        run: |
+          node scripts/check_docs.mjs
+          node website/check.mjs
+          node website/prune-assets.mjs
+      - name: Установка средства рендера Mermaid
+        run: npm install --prefix "$RUNNER_TEMP/vocanaut-mermaid" --no-audit --no-fund @mermaid-js/mermaid-cli@11.12.0
+      - name: Рендер всех диаграмм документации
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/vocanaut-diagrams"
+          while IFS= read -r file; do
+            output="${file//\//_}"
+            "$RUNNER_TEMP/vocanaut-mermaid/node_modules/.bin/mmdc" -i "$file" -o "$RUNNER_TEMP/vocanaut-diagrams/$output"
+          done < <(git grep -l '^```mermaid' -- '*.md')

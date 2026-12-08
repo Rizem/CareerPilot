@@ -1,92 +1,127 @@
-# Vocanaut
+<p align="center">
+  <img src="docs/assets/icon-128.png" width="88" alt="Vocanaut">
+</p>
 
-[Русский](README.ru.md) · [Product website](https://rizem.github.io/Vocanaut/) · [Releases](https://github.com/Rizem/Vocanaut/releases) · [Documentation](docs/architecture.md)
+<h1 align="center">Vocanaut</h1>
 
-**Your career. Your orbit.**
+<p align="center"><strong>Твоя карьера. Твоя траектория.</strong></p>
+<p align="center">Интеллектуальная платформа управления карьерой для Windows 11</p>
 
-AI-powered career management and automation platform for Windows 11.
+<p align="center">
+  <a href="https://rizem.github.io/Vocanaut/"><strong>Сайт продукта</strong></a> ·
+  <a href="https://github.com/Rizem/Vocanaut/releases/latest"><strong>Скачать</strong></a> ·
+  <a href="docs/README.md"><strong>Документация</strong></a> ·
+  <a href="docs/case-study.md"><strong>Инженерный кейс</strong></a>
+</p>
 
-Current product version: 3.10.12.
+<p align="center">
+  <a href="https://github.com/Rizem/Vocanaut/releases/latest"><img src="https://img.shields.io/github/v/release/Rizem/Vocanaut?label=Версия&color=586bf0" alt="Версия"></a>
+  <img src="https://img.shields.io/badge/Платформа-Windows%2011-2188d1" alt="Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Лицензия-PolyForm%20Noncommercial-168b78" alt="Некоммерческая лицензия"></a>
+  <a href="https://github.com/Rizem/Vocanaut/actions/workflows/ci.yml"><img src="https://github.com/Rizem/Vocanaut/actions/workflows/ci.yml/badge.svg" alt="Проверки сборки"></a>
+</p>
 
-![Vocanaut — product introduction](docs/assets/social-preview.png)
+![Vocanaut — персональная карьерная платформа](docs/assets/social-preview-ru.png)
 
-![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-107c10) ![Source available](https://img.shields.io/badge/Source-Available-238b75) ![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-238b75)
+## От поиска вакансий к управлению карьерой
 
-Vocanaut brings intelligent agents, personal knowledge management, language models, focused work queues and career analytics together in a local desktop application. It gives a job seeker a structured way to make decisions, prepare tailored applications and track outcomes.
+Vocanaut объединяет ИИ-агента, персональную базу знаний, языковые модели, портфель вакансий, подготовку карьерных материалов и аналитику в одном локальном рабочем пространстве.
 
-![Native Windows workspace preview](docs/assets/desktop.png)
-*Actual desktop interface rendered with example content.*
+Вместо разрозненных резюме, переписок и таблиц — связанный процесс: цели → возможности → анализ → подготовка → результат. Пользователь контролирует факты, разрешения и внешние действия.
 
-## Product vision
+![Обзор рабочего пространства Vocanaut](docs/assets/desktop.png)
 
-Career management is a continuous process, not a single vacancy search. Vocanaut connects goals, evidence about professional experience, job opportunities and preparation in one workspace. The user remains in control of facts, external interactions and final decisions.
+*Нативный интерфейс приложения с обезличенным примером данных.*
 
-## Capabilities
+## Возможности
 
-| Workspace | Functions |
+| Модуль | Что даёт |
 |---|---|
-| Agent | Context-aware assessment, evidence retrieval, clarification questions, draft preparation |
-| Knowledge | Career facts, source documents, confirmation, visibility controls, versioned resumes |
-| Opportunities | User-defined search profiles, explicit imports, relevance scoring, salary signals, favorites |
-| Applications | Prioritization, local cover letters, review gates, batch preparation |
-| Analytics | Funnel, invitations, interviews, offers, rejections and salary evidence |
-| Integrations | Local models, OpenAI-compatible providers, opt-in local MCP, available read-only integration paths |
+| Интеллектуальный агент | Анализ требований вакансии, сопоставление с опытом, вопросы для уточнения и подготовка материала |
+| Персональная база знаний | Подтверждённые факты, исходные документы, управление видимостью и версии резюме |
+| Карьерные возможности | Профили поиска, импорт вакансий, релевантность, избранное, зарплатные ориентиры |
+| Рабочие процессы | Приоритизация, подбор резюме, пакетная подготовка сопроводительных писем и проверка |
+| Аналитика | Воронка, приглашения, собеседования, предложения и история карьерных событий |
+| Интеграции | Локальные и совместимые облачные модели, REST API и локальный MCP |
 
-## How it works
+## Как работает агент
 
-1. Define career goals, search profiles and constraints.
-2. Import selected vacancy information and confirm evidence about your experience.
-3. Assess the vacancy using transparent rules and a model with retrieved evidence.
-4. Resolve missing evidence, choose a resume version and prepare a draft.
-5. Review the draft and complete any external action yourself.
-6. Record outcomes and review career analytics.
+```mermaid
+flowchart TD
+  A["Вакансия и профиль поиска"] --> B["Оценка требований"]
+  K[("Подтверждённые факты")] --> C["Подбор контекста"]
+  B --> C
+  C --> D{"Достаточно оснований?"}
+  D -->|Нет| Q["Уточнение опыта"]
+  Q --> K
+  D -->|Да| E["Подготовка материала"]
+  E --> F["Проверка и решение пользователя"]
+  F --> G["Учёт результата"]
+```
 
-## AI & knowledge
+RAG использует релевантные подтверждённые профессиональные факты, их источники и ограничения видимости. Модель помогает сформировать структурированную оценку и текст, а приложение валидирует ссылки на основания. При нехватке фактов агент формирует вопросы вместо выдумывания опыта.
 
-Vocanaut uses structured language model output, lexical retrieval over confirmed career facts, validation of cited fact IDs and a separate queue of questions. It does not claim vector search. Local and OpenAI-compatible providers are supported; provider setup and availability are user responsibilities.
+Поддерживается автоматизированная локальная подготовка пакета материалов; отправка откликов и сообщений во внешние сервисы остаётся за пользователем.
 
-## Architecture
+[Подробнее об агенте и базе знаний →](docs/ai-workflow.md)
 
-The WPF desktop consumes a local FastAPI service. SQLAlchemy and SQLite provide persistent storage; Alembic handles migrations. An offline web interface and explicit stdio MCP integration provide additional interfaces. Cloud processing is conditional on consent and provenance. External application submission and employer messaging are not automated.
+## Карьерная аналитика
 
-See [system architecture](docs/architecture.md), [decisions](docs/adr/README.md), [data and integrations](docs/data-integrations.md) and [product case study](docs/case-study.md).
+![Карьерная аналитика Vocanaut](docs/assets/analytics.png)
 
-## Technology stack
+Аналитика связывает результаты с резюме и карьерными событиями: от приглашений и собеседований до предложений и зарплатных ориентиров.
 
-- C# / WPF / .NET 10, Windows 11
-- Python 3.12, FastAPI, Pydantic, SQLAlchemy, Alembic
-- SQLite, DPAPI, APScheduler
-- JavaScript / HTML / CSS; React / TypeScript source
-- Local Ollama-compatible model and cloud OpenAI-compatible integration
-- MCP, Pytest, Ruff, mypy, .NET self-tests
+## Инженерная архитектура
 
-## Installation & quick start
+```mermaid
+flowchart TD
+  UI["WPF · Windows 11"] --> API["Локальный FastAPI"]
+  WEB["Веб-интерфейс"] --> API
+  MCP["MCP-клиент"] --> TOOL["Локальный MCP-сервер"]
+  TOOL --> API
+  API --> DB[("SQLite · Alembic")]
+  API --> L["Локальная LLM"]
+  API -->|Разрешённый контекст| C["Облачная LLM"]
+```
 
-Windows 11 x64, .NET 10 Desktop Runtime and Python 3.12 via uv are required. Use a clean extraction folder, not the temporary download location. See the [installation and configuration guide](docs/installation.md) for the current release procedure and requirements.
+| Слой | Технологии |
+|---|---|
+| Приложение | C# / WPF / .NET 10 |
+| Серверное ядро | Python 3.12 / FastAPI / Pydantic |
+| Данные | SQLite / SQLAlchemy / Alembic |
+| ИИ | Локальные модели, OpenAI-совместимые провайдеры, RAG |
+| Интеграция | REST / MCP / APScheduler / DPAPI |
+| Веб | HTML / CSS / JavaScript; React / TypeScript |
+| Качество | Pytest / Ruff / mypy / GitHub Actions / самопроверка WPF |
 
-For development, install uv and the .NET 10 SDK. Run `uv sync --locked --python 3.12` inside backend, then `Build_Desktop.cmd`. Use `Start_Vocanaut_Agent.cmd` to start the application. A browser workspace can be opened with `Start_Vocanaut_Web.cmd`.
+[Системная архитектура](docs/architecture.md) · [Данные и интеграции](docs/data-integrations.md) · [Архитектурные решения](docs/adr/README.md)
 
-## Security & privacy
+## Установка
 
-Data is kept in local SQLite and credentials use Windows DPAPI. The service is designed for loopback access. Only permitted user-supplied information can be passed to cloud models after consent; review provider terms before enabling. Vocanaut does not bypass platform restrictions, scrape private sessions or send applications on the user's behalf. See [privacy](PRIVACY.md) and [security](SECURITY.md).
+1. Скачайте ZIP-пакет Windows x64 и файл SHA-256 из [последнего релиза](https://github.com/Rizem/Vocanaut/releases/latest).
+2. Проверьте контрольную сумму и распакуйте архив в постоянную доступную для записи папку.
+3. Установите uv и .NET 10 Desktop Runtime; запустите `Install_Vocanaut.cmd`, затем `Launch_Vocanaut.cmd`.
 
-## Documentation
+Пакет переносимый, с установкой зависимостей. Это не подписанный MSI-установщик. Для самостоятельной сборки нужен SDK .NET 10.
 
-- [Installation and configuration](docs/installation.md)
-- [Architecture](docs/architecture.md)
-- [Data and integration contracts](docs/data-integrations.md)
-- [Architecture decisions](docs/adr/README.md)
-- [Product case](docs/case-study.md)
-- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+[Полное руководство по установке →](docs/installation.md)
 
-## License
+## Данные и безопасность
 
-Source Available — [PolyForm Noncommercial License 1.0.0](LICENSE). Third-party components keep their own licenses. See [commercial licensing](COMMERCIAL_LICENSING.md) and [contribution policy](CONTRIBUTING.md).
+Карьерная информация хранится локально в SQLite. Секреты защищаются Windows DPAPI. Облачная обработка требует настроенного провайдера, разрешённого контекста и согласия пользователя. Приложение не обходит ограничения карьерных площадок.
 
-## Author
+[Конфиденциальность](PRIVACY.md) · [Безопасность](SECURITY.md)
 
-**Alexander Inkin — Product Creator & Solution Architect.**
+## О проекте
 
-Product design, requirement specification, solution architecture, AI integrations, workflow automation and AI-assisted development.
+**Александр Инкин — автор продукта и архитектор решения.**
 
-[GitHub profile](https://github.com/Rizem)
+Продуктовая концепция, постановка требований, системная архитектура, проектирование ИИ-интеграций, автоматизация, организация разработки и контроль качества.
+
+[Инженерный кейс](docs/case-study.md) · [Об авторе](https://rizem.github.io/Vocanaut/creator/) · [GitHub](https://github.com/Rizem)
+
+## Лицензия
+
+Исходный код доступен по [PolyForm Noncommercial License 1.0.0](LICENSE). Личное использование для собственного поиска работы разрешено отдельным дополнением; коммерческое распространение и другие коммерческие права требуют отдельного соглашения.
+
+[Условия коммерческого лицензирования](COMMERCIAL_LICENSING.md) · [Сторонние компоненты](THIRD_PARTY_NOTICES.md)

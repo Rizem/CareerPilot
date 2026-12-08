@@ -1,26 +1,25 @@
-# Roadmap
+# План развития
 
-## Released in the existing product
+[Документация](docs/README.md) · [История изменений](CHANGELOG.md)
 
-- Native Windows workspace and local backend.
-- Confirmed facts and retrieval, clarification questions, versioned resumes.
-- Explicit vacancy imports, relevance evaluation, draft preparation and analytics.
-- Local models and compatible provider integrations, local MCP boundaries.
+## Реализовано
 
-## In progress
+- Нативное рабочее пространство Windows и локальное серверное ядро.
+- Подтверждённые факты, извлечение знаний, уточняющие вопросы и версии резюме.
+- Явный импорт вакансий, оценка релевантности, подготовка материалов и аналитика.
+- Локальные LLM, совместимые провайдеры и ограниченные инструменты MCP.
+- Публичный переносимый дистрибутив, контрольные суммы и автоматическая проверка чистой установки.
+- Продуктовый сайт и публичная документация.
 
-- Reproducible public packaging and clean-machine validation.
-- Public documentation and release delivery.
+## В развитии
 
-## Planned
+- Упрощение первого запуска, настройки и восстановления.
+- Улучшение качества извлечения фактов, прослеживаемости и аналитических визуализаций.
+- Расширение автоматизированных проверок интерфейса и диагностики интеграций.
 
-- Refine onboarding, configuration and recovery; expand automated UI coverage.
-- Improve retrieval, traceability, accessible visualization and workflow controls.
-- Strengthen integration diagnostics and dependency monitoring.
+## Возможные направления
 
-## Under consideration
+- Дополнительные разрешённые провайдеры, методы извлечения и измерения аналитики.
+- Подписанный автономный установщик и независимо проверяемый канал обновлений.
 
-- Additional authorized providers, retrieval techniques, new analytics dimensions.
-- Signed standalone installer and an independently verified automatic update channel.
-
-No public delivery dates are promised.
+Сроки и целевые версии не обещаются.
