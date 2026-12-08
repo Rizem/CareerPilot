@@ -247,7 +247,7 @@ def rollback(root: Path) -> Path:
         check_exe(previous)
         write_state(root, {"active": state["previous"], "previous": state.get("active"), "pinned": True})
         sync_alias(root, previous)
-        print("Previous desktop release selected. Run Update_Vocanaut.cmd to resume updates.")
+        print("Previous desktop release selected. Run Start_Vocanaut_Agent.cmd publish to resume updates.")
         return previous
 
 

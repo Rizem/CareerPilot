@@ -1,6 +1,6 @@
 # Модель данных и интеграции
 
-[← Документация](README.md) · [Архитектура](architecture.md)
+[← Документация](../README.md#документация) · [Архитектура](architecture.md)
 
 Приложение хранит данные в SQLite; модели описаны в [backend/app/db/](../backend/app/db/), миграции — в [backend/migrations/](../backend/migrations/). Ни база владельца, ни его сессии не входят в дистрибутив.
 

@@ -5,6 +5,22 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const project = await readFile(resolve(root, 'desktop/Vocanaut.Desktop.csproj'), 'utf8');
+const version = project.match(/<Version>([\d.]+)<\/Version>/)?.[1];
+assert.ok(version, 'В проекте Windows не указана версия.');
+const changelog = (await readFile(resolve(root, 'CHANGELOG.md'), 'utf8')).split(/\r?\n/);
+const headings = /^##\s+(\S+)/;
+const start = changelog.findIndex(line => line.match(headings)?.[1] === version);
+assert.notEqual(start, -1, `В CHANGELOG.md нет раздела версии ${version}.`);
+const remaining = changelog.slice(start + 1);
+const next = remaining.findIndex(line => headings.test(line));
+const notes = (next < 0 ? remaining : remaining.slice(0, next)).join('\n').trim();
+assert.ok(notes, `В CHANGELOG.md раздел версии ${version} пуст.`);
+if (process.argv.includes('--release-notes')) {
+  process.stdout.write(notes + '\n');
+  process.exit(0);
+}
+
 const docs = execFileSync('git', ['ls-files', '-z', '--', '*.md'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean);
 const problems = [];
 let links = 0;

@@ -1,0 +1,2 @@
+# The Windows launcher uses UTF-8 and CRLF. Preserve both in checkouts and archives.
+/Start_Vocanaut_Agent.cmd -text
