@@ -1,0 +1,50 @@
+name: Перевод опубликованных релизов
+on:
+  push:
+    branches: [docs/repository-polish-ru]
+    paths: [.github/workflows/localize-published-releases.yml]
+permissions:
+  contents: read
+jobs:
+  update_notes:
+    name: Описания версий 3.10.11 и 3.10.12
+    if: github.repository == 'Rizem/Vocanaut'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: da2f7621a8a92e8d10489ce38d815baf2b413042
+          persist-credentials: false
+      - name: Обновить и проверить тексты релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot() {
+            for tag in v3.10.11 v3.10.12; do
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" \
+                --jq '{tag_name, target_commitish, draft, prerelease, assets: [.assets[] | {id,name,size,digest}]}'
+            done
+            gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name'
+          }
+          before="$(snapshot)"
+          gh release edit v3.10.11 --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Vocanaut 3.10.11 — архивная версия" --notes-file - <<'NOTES'
+          Первая публичная кандидатная сборка проекта.
+
+          Эта версия заменена релизом [Vocanaut 3.10.12](https://github.com/Rizem/Vocanaut/releases/tag/v3.10.12), первым под новым брендом. Для установки используйте актуальную версию.
+
+          Исходный пакет и контрольная сумма сохранены для воспроизводимости и истории проекта.
+
+          Лицензия: PolyForm Noncommercial 1.0.0. Исходный код доступен.
+          NOTES
+          gh release edit v3.10.12 --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --notes-file docs/release-notes.md
+          test "$before" = "$(snapshot)"
+          gh release view v3.10.11 --repo "$GITHUB_REPOSITORY" --json name,body,url \
+            --jq 'select(.name | contains("архивная версия")) | .url' | grep -F '/tag/v3.10.11'
+          gh release view v3.10.12 --repo "$GITHUB_REPOSITORY" --json body,url \
+            --jq 'select(.body | contains("Первый релиз под брендом Vocanaut")) | .url' | grep -F '/tag/v3.10.12'
