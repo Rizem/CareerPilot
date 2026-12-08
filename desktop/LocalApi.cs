@@ -55,7 +55,7 @@ internal sealed class LocalApi : IDisposable
             if (!health.IsSuccessStatusCode) return false;
             var payload = JsonNode.Parse(await health.Content.ReadAsStringAsync(cancel.Token));
             if (payload?["api_revision"]?.ToString() != "vocanaut-1")
-                throw new InvalidOperationException("На порту 8768 работает несовместимое ядро Vocanaut. Закрой приложение и запусти Restart_Vocanaut_Backend.cmd из папки проекта.");
+                throw new InvalidOperationException("На порту 8768 работает несовместимое ядро Vocanaut. Закрой приложение и выполни Start_Vocanaut_Agent.cmd restart-backend из папки проекта.");
             using var marker = await _http.GetAsync("agent/dashboard", cancel.Token);
             return marker.IsSuccessStatusCode && JsonNode.Parse(await marker.Content.ReadAsStringAsync(cancel.Token))?["confirmed_facts"] != null;
         }

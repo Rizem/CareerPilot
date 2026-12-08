@@ -12,11 +12,8 @@ RESAMPLE = Image.Resampling.LANCZOS
 
 with Image.open(assets / 'desktop.png') as image:
     image.convert('RGBA').save(assets / 'desktop.webp', format='WEBP', lossless=True, method=6)
-    small = image.resize((780, round(image.height * 780 / image.width)), RESAMPLE)
-    small.save(assets / 'desktop-780.webp', format='WEBP', lossless=True, method=6)
 
 icon = Image.open(assets / 'icon-512.png').convert('RGBA')
-icon.resize((180, 180), RESAMPLE).save(assets / 'icon-180.png')
 
 def font(size, bold=False):
     names = [r'C:\Windows\Fonts\segoeuib.ttf' if bold else r'C:\Windows\Fonts\segoeui.ttf',

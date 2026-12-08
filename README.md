@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://rizem.github.io/Vocanaut/"><strong>Сайт продукта</strong></a> ·
   <a href="https://github.com/Rizem/Vocanaut/releases/latest"><strong>Скачать</strong></a> ·
-  <a href="docs/README.md"><strong>Документация</strong></a> ·
+  <a href="#документация"><strong>Документация</strong></a> ·
   <a href="docs/case-study.md"><strong>Инженерный кейс</strong></a>
 </p>
 
@@ -105,6 +105,14 @@ flowchart TD
 Пакет переносимый, с установкой зависимостей. Это не подписанный MSI-установщик. Для самостоятельной сборки нужен SDK .NET 10.
 
 [Полное руководство по установке →](docs/installation.md)
+
+## Документация
+
+- [Установка и команды запуска](docs/installation.md)
+- [Системная архитектура и принятые решения](docs/architecture.md)
+- [Модель данных и интеграции](docs/data-integrations.md)
+- [ИИ-агент и база знаний](docs/ai-workflow.md)
+- [Разработка и проверка](CONTRIBUTING.md) · [История версий](CHANGELOG.md)
 
 ## Данные и безопасность
 
